@@ -1,0 +1,154 @@
+[
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      12.078499887138605,
+      13.308099936693907,
+      11.260000057518482,
+      12.144700158387423,
+      11.965599842369556
+    ],
+    "median_ms": 12.078499887138605,
+    "tokens_per_second": 1407.4595486896426,
+    "peak_allocated_mib": 2102.013671875,
+    "peak_reserved_mib": 2116.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5"
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 2,
+    "tokens": 34,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      11.684200260788202,
+      13.08069983497262,
+      12.167099863290787,
+      14.418099541217089,
+      12.36720010638237
+    ],
+    "median_ms": 12.36720010638237,
+    "tokens_per_second": 2749.207557695581,
+    "peak_allocated_mib": 2103.775390625,
+    "peak_reserved_mib": 2118.0,
+    "output_sha256": "489ee77f3c540907734c11ae5f596fe44afb8f7e59508c9b1e708d1ef73825b8"
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 3,
+    "tokens": 51,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      11.936199851334095,
+      13.936299830675125,
+      12.85429997369647,
+      12.898600194603205,
+      12.639699969440699
+    ],
+    "median_ms": 12.85429997369647,
+    "tokens_per_second": 3967.5439428331692,
+    "peak_allocated_mib": 2105.537109375,
+    "peak_reserved_mib": 2120.0,
+    "output_sha256": "01d4eda22044824d4912988ea569f646fb048ab7612d529621df36cc6d3cf970"
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 4,
+    "tokens": 68,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      13.340699952095747,
+      13.819300103932619,
+      14.19609971344471,
+      11.488900054246187,
+      12.49210024252534
+    ],
+    "median_ms": 13.340699952095747,
+    "tokens_per_second": 5097.183824250361,
+    "peak_allocated_mib": 2107.29931640625,
+    "peak_reserved_mib": 2118.0,
+    "output_sha256": "2efae620a88f448530ff7053bbc6926ec995a38f1665076a9a65da07497648d6"
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 5,
+    "tokens": 85,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      13.849900104105473,
+      10.935100261121988,
+      12.750700116157532,
+      13.492799829691648,
+      13.747700024396181
+    ],
+    "median_ms": 13.492799829691648,
+    "tokens_per_second": 6299.656192405139,
+    "peak_allocated_mib": 2109.0615234375,
+    "peak_reserved_mib": 2118.0,
+    "output_sha256": "034056a3155fbb24f6f65c6f5166588ffc5511384f329dcf8d7e1a1428145d16"
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 6,
+    "tokens": 102,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      11.74149988219142,
+      13.264500070363283,
+      13.472499791532755,
+      13.314600102603436,
+      12.642600107938051
+    ],
+    "median_ms": 13.264500070363283,
+    "tokens_per_second": 7689.69802547609,
+    "peak_allocated_mib": 2110.8232421875,
+    "peak_reserved_mib": 2120.0,
+    "output_sha256": "ad526378e5cccddc4d9a2ac30f87d8a222976f31c4f1a9ec474505b025735ec6"
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 7,
+    "tokens": 119,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      13.042599894106388,
+      12.738000135868788,
+      13.876799959689379,
+      12.53979979082942,
+      12.296600267291069
+    ],
+    "median_ms": 12.738000135868788,
+    "tokens_per_second": 9342.125822789818,
+    "peak_allocated_mib": 2112.5849609375,
+    "peak_reserved_mib": 2120.0,
+    "output_sha256": "d66826dfabd3083cd906d36b34e09e333de3a1568d85cd0aebe2bf2dc6655d42"
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 8,
+    "tokens": 136,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      16.116700135171413,
+      16.51460025459528,
+      17.778099980205297,
+      15.698399860411882,
+      17.172299791127443
+    ],
+    "median_ms": 16.51460025459528,
+    "tokens_per_second": 8235.137266623044,
+    "peak_allocated_mib": 2115.06591796875,
+    "peak_reserved_mib": 2134.0,
+    "output_sha256": "39fb75f944a188806502144f31f9a0a1cad878da94d4a85d16e5484899e26c7d"
+  }
+]

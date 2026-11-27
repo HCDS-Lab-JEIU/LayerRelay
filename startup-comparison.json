@@ -1,0 +1,140 @@
+[
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      10.04720013588667,
+      10.656199883669615,
+      10.095400270074606,
+      9.202500339597464,
+      9.241899941116571
+    ],
+    "median_ms": 10.04720013588667,
+    "first_call_ms": 284.6150998957455,
+    "tokens_per_second": 1692.0136724737138,
+    "peak_allocated_mib": 2102.013671875,
+    "peak_reserved_mib": 2116.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5",
+    "load_ms": 900.944699998945,
+    "first_result_ms": 1185.5597998946905,
+    "primed_file_cache": true
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      440.72489999234676,
+      448.5291000455618,
+      424.99190010130405,
+      424.1968998685479,
+      427.94949980452657
+    ],
+    "median_ms": 427.94949980452657,
+    "first_call_ms": 642.7616002038121,
+    "tokens_per_second": 39.724313284079194,
+    "peak_allocated_mib": 997.97021484375,
+    "peak_reserved_mib": 1014.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5",
+    "load_ms": 327.7440997771919,
+    "first_result_ms": 970.505699981004,
+    "primed_file_cache": true
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      478.6757002584636,
+      465.38659976795316,
+      461.0973997041583,
+      433.2094001583755,
+      448.71609983965755
+    ],
+    "median_ms": 461.0973997041583,
+    "first_call_ms": 648.0555003508925,
+    "tokens_per_second": 36.868566187766966,
+    "peak_allocated_mib": 997.97021484375,
+    "peak_reserved_mib": 1014.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5",
+    "load_ms": 323.1679000891745,
+    "first_result_ms": 971.223400440067,
+    "primed_file_cache": true
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      9.978900197893381,
+      9.313799906522036,
+      10.406000073999166,
+      10.630699805915356,
+      10.33989991992712
+    ],
+    "median_ms": 10.33989991992712,
+    "first_call_ms": 290.74670001864433,
+    "tokens_per_second": 1644.1164935491777,
+    "peak_allocated_mib": 2102.013671875,
+    "peak_reserved_mib": 2116.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5",
+    "load_ms": 814.5538000389934,
+    "first_result_ms": 1105.3005000576377,
+    "primed_file_cache": true
+  },
+  {
+    "mode": "resident",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      15.603200066834688,
+      12.42739986628294,
+      12.567899655550718,
+      12.039199937134981,
+      11.760500259697437
+    ],
+    "median_ms": 12.42739986628294,
+    "first_call_ms": 329.76270001381636,
+    "tokens_per_second": 1367.9450394223722,
+    "peak_allocated_mib": 2102.013671875,
+    "peak_reserved_mib": 2116.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5",
+    "load_ms": 994.2114003933966,
+    "first_result_ms": 1323.974100407213,
+    "primed_file_cache": true
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      434.5794999971986,
+      432.7500001527369,
+      433.35699988529086,
+      421.64789978414774,
+      439.230399671942
+    ],
+    "median_ms": 433.35699988529086,
+    "first_call_ms": 663.4435998275876,
+    "tokens_per_second": 39.22862675461544,
+    "peak_allocated_mib": 997.97021484375,
+    "peak_reserved_mib": 1014.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5",
+    "load_ms": 337.62050000950694,
+    "first_result_ms": 1001.0640998370945,
+    "primed_file_cache": true
+  }
+]

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.cache/
+.venv/
+models/
+.env
+*.pt
+*.pth
+*.weights
+*.safetensors

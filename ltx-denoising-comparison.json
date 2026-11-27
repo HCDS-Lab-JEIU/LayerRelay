@@ -1,0 +1,422 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "shape": [
+    65,
+    256,
+    320
+  ],
+  "seed": 42,
+  "prompt": "A small red fox walks through a snowy pine forest at sunrise.",
+  "timesteps": [
+    1000,
+    993.7,
+    987.5,
+    981.2,
+    975,
+    909.4,
+    725
+  ],
+  "calls": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+  ],
+  "trials": [
+    {
+      "policy": "reload",
+      "steps": [
+        {
+          "step": 1,
+          "seconds": 19.700361400377005,
+          "allocated_mib": 653.1357421875,
+          "reserved_mib": 676.0,
+          "transfer_bytes": 3760734208,
+          "hash": "63365aad266f4a6717e6720cd035029cd93299b7d05220bc2870b161a5fccca0"
+        },
+        {
+          "step": 2,
+          "seconds": 0.9329621000215411,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "7b708b5d69600d45a698f5a36db71266f6b51b45a1c2ff32a35c6ac6de019c76"
+        },
+        {
+          "step": 3,
+          "seconds": 0.9536631000228226,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "ecfbe3338af91cadf6cc49c8ab5d8cdfc37f6d9f4806681bd358a052e320ef0a"
+        },
+        {
+          "step": 4,
+          "seconds": 0.9700481998734176,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "16c7b76e5ad12b1c332e65b2dc413c188ec7d152ff4da65263b71376df75d283"
+        },
+        {
+          "step": 5,
+          "seconds": 0.9497973998077214,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "51caf61df5bfdd7cc73a64731fbc73507a0bc7cc0d81993c0d009ff3c961693d"
+        },
+        {
+          "step": 6,
+          "seconds": 0.9330872003920376,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "d350e1833caca1d4c01f0a6a8c5fa777888beaa8714efd16d132ed2ea1add445"
+        },
+        {
+          "step": 7,
+          "seconds": 0.9634838001802564,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "a23ca8beb679d7592f1f249c7839027b3c6a842e3f3a0c5f92f67df8ca6a46dc"
+        }
+      ]
+    },
+    {
+      "policy": "retain",
+      "steps": [
+        {
+          "step": 1,
+          "seconds": 0.921258999966085,
+          "allocated_mib": 653.5810546875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "63365aad266f4a6717e6720cd035029cd93299b7d05220bc2870b161a5fccca0"
+        },
+        {
+          "step": 2,
+          "seconds": 0.8817018000409007,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "7b708b5d69600d45a698f5a36db71266f6b51b45a1c2ff32a35c6ac6de019c76"
+        },
+        {
+          "step": 3,
+          "seconds": 0.882147999946028,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "ecfbe3338af91cadf6cc49c8ab5d8cdfc37f6d9f4806681bd358a052e320ef0a"
+        },
+        {
+          "step": 4,
+          "seconds": 0.8574443999677896,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "16c7b76e5ad12b1c332e65b2dc413c188ec7d152ff4da65263b71376df75d283"
+        },
+        {
+          "step": 5,
+          "seconds": 0.8963957000523806,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "51caf61df5bfdd7cc73a64731fbc73507a0bc7cc0d81993c0d009ff3c961693d"
+        },
+        {
+          "step": 6,
+          "seconds": 0.8867315999232233,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "d350e1833caca1d4c01f0a6a8c5fa777888beaa8714efd16d132ed2ea1add445"
+        },
+        {
+          "step": 7,
+          "seconds": 0.9136877004057169,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "a23ca8beb679d7592f1f249c7839027b3c6a842e3f3a0c5f92f67df8ca6a46dc"
+        }
+      ]
+    },
+    {
+      "policy": "retain",
+      "steps": [
+        {
+          "step": 1,
+          "seconds": 0.9365107002668083,
+          "allocated_mib": 653.5810546875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "63365aad266f4a6717e6720cd035029cd93299b7d05220bc2870b161a5fccca0"
+        },
+        {
+          "step": 2,
+          "seconds": 0.8970786998979747,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "7b708b5d69600d45a698f5a36db71266f6b51b45a1c2ff32a35c6ac6de019c76"
+        },
+        {
+          "step": 3,
+          "seconds": 1.0049152998253703,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "ecfbe3338af91cadf6cc49c8ab5d8cdfc37f6d9f4806681bd358a052e320ef0a"
+        },
+        {
+          "step": 4,
+          "seconds": 0.9060923997312784,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "16c7b76e5ad12b1c332e65b2dc413c188ec7d152ff4da65263b71376df75d283"
+        },
+        {
+          "step": 5,
+          "seconds": 0.8983771000057459,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "51caf61df5bfdd7cc73a64731fbc73507a0bc7cc0d81993c0d009ff3c961693d"
+        },
+        {
+          "step": 6,
+          "seconds": 0.9141914001666009,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "d350e1833caca1d4c01f0a6a8c5fa777888beaa8714efd16d132ed2ea1add445"
+        },
+        {
+          "step": 7,
+          "seconds": 0.8864261000417173,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3492110336,
+          "hash": "a23ca8beb679d7592f1f249c7839027b3c6a842e3f3a0c5f92f67df8ca6a46dc"
+        }
+      ]
+    },
+    {
+      "policy": "reload",
+      "steps": [
+        {
+          "step": 1,
+          "seconds": 0.9202183997258544,
+          "allocated_mib": 653.5810546875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "63365aad266f4a6717e6720cd035029cd93299b7d05220bc2870b161a5fccca0"
+        },
+        {
+          "step": 2,
+          "seconds": 0.9046759000048041,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "7b708b5d69600d45a698f5a36db71266f6b51b45a1c2ff32a35c6ac6de019c76"
+        },
+        {
+          "step": 3,
+          "seconds": 0.8934109001420438,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "ecfbe3338af91cadf6cc49c8ab5d8cdfc37f6d9f4806681bd358a052e320ef0a"
+        },
+        {
+          "step": 4,
+          "seconds": 0.9013867001049221,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "16c7b76e5ad12b1c332e65b2dc413c188ec7d152ff4da65263b71376df75d283"
+        },
+        {
+          "step": 5,
+          "seconds": 0.9470178000628948,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "51caf61df5bfdd7cc73a64731fbc73507a0bc7cc0d81993c0d009ff3c961693d"
+        },
+        {
+          "step": 6,
+          "seconds": 0.9375285999849439,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "d350e1833caca1d4c01f0a6a8c5fa777888beaa8714efd16d132ed2ea1add445"
+        },
+        {
+          "step": 7,
+          "seconds": 0.943614199757576,
+          "allocated_mib": 653.9326171875,
+          "reserved_mib": 688.0,
+          "transfer_bytes": 3760734208,
+          "hash": "a23ca8beb679d7592f1f249c7839027b3c6a842e3f3a0c5f92f67df8ca6a46dc"
+        }
+      ]
+    },
+    {
+      "policy": "cpu_offload",
+      "steps": [
+        {
+          "step": 1,
+          "seconds": 1.2521927002817392,
+          "allocated_mib": 79.4580078125,
+          "reserved_mib": 138.0,
+          "transfer_bytes": null,
+          "hash": "63365aad266f4a6717e6720cd035029cd93299b7d05220bc2870b161a5fccca0"
+        },
+        {
+          "step": 2,
+          "seconds": 0.9607346002012491,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "7b708b5d69600d45a698f5a36db71266f6b51b45a1c2ff32a35c6ac6de019c76"
+        },
+        {
+          "step": 3,
+          "seconds": 1.0963714001700282,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "ecfbe3338af91cadf6cc49c8ab5d8cdfc37f6d9f4806681bd358a052e320ef0a"
+        },
+        {
+          "step": 4,
+          "seconds": 1.0454942998476326,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "16c7b76e5ad12b1c332e65b2dc413c188ec7d152ff4da65263b71376df75d283"
+        },
+        {
+          "step": 5,
+          "seconds": 1.0192881003022194,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "51caf61df5bfdd7cc73a64731fbc73507a0bc7cc0d81993c0d009ff3c961693d"
+        },
+        {
+          "step": 6,
+          "seconds": 0.9993663001805544,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "d350e1833caca1d4c01f0a6a8c5fa777888beaa8714efd16d132ed2ea1add445"
+        },
+        {
+          "step": 7,
+          "seconds": 0.8996892999857664,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "a23ca8beb679d7592f1f249c7839027b3c6a842e3f3a0c5f92f67df8ca6a46dc"
+        }
+      ]
+    },
+    {
+      "policy": "cpu_offload",
+      "steps": [
+        {
+          "step": 1,
+          "seconds": 0.9379960000514984,
+          "allocated_mib": 79.4580078125,
+          "reserved_mib": 138.0,
+          "transfer_bytes": null,
+          "hash": "63365aad266f4a6717e6720cd035029cd93299b7d05220bc2870b161a5fccca0"
+        },
+        {
+          "step": 2,
+          "seconds": 0.9188255001790822,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "7b708b5d69600d45a698f5a36db71266f6b51b45a1c2ff32a35c6ac6de019c76"
+        },
+        {
+          "step": 3,
+          "seconds": 0.9915614002384245,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "ecfbe3338af91cadf6cc49c8ab5d8cdfc37f6d9f4806681bd358a052e320ef0a"
+        },
+        {
+          "step": 4,
+          "seconds": 0.8863352001644671,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "16c7b76e5ad12b1c332e65b2dc413c188ec7d152ff4da65263b71376df75d283"
+        },
+        {
+          "step": 5,
+          "seconds": 0.8570874999277294,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "51caf61df5bfdd7cc73a64731fbc73507a0bc7cc0d81993c0d009ff3c961693d"
+        },
+        {
+          "step": 6,
+          "seconds": 0.8737925998866558,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "d350e1833caca1d4c01f0a6a8c5fa777888beaa8714efd16d132ed2ea1add445"
+        },
+        {
+          "step": 7,
+          "seconds": 0.87568169971928,
+          "allocated_mib": 79.8095703125,
+          "reserved_mib": 140.0,
+          "transfer_bytes": null,
+          "hash": "a23ca8beb679d7592f1f249c7839027b3c6a842e3f3a0c5f92f67df8ca6a46dc"
+        }
+      ]
+    }
+  ],
+  "selected_blocks": [
+    0,
+    1
+  ],
+  "pool_bytes": 537247744
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 1,
+    "tokens": 17,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      417.3163999803364,
+      420.7841996103525,
+      424.79179985821247,
+      418.99249982088804,
+      445.42849995195866
+    ],
+    "median_ms": 420.7841996103525,
+    "tokens_per_second": 40.40075652969397,
+    "peak_allocated_mib": 997.97021484375,
+    "peak_reserved_mib": 1014.0,
+    "output_sha256": "330aa2cbd6df45ab56502214abe6845445f077f9da53a87b9ac564fa2139ddd5"
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 2,
+    "tokens": 34,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      524.8086000792682,
+      518.1303001008928,
+      434.68889966607094,
+      418.8928999938071,
+      418.5644001699984
+    ],
+    "median_ms": 434.68889966607094,
+    "tokens_per_second": 78.21685813950823,
+    "peak_allocated_mib": 999.73193359375,
+    "peak_reserved_mib": 1016.0,
+    "output_sha256": "489ee77f3c540907734c11ae5f596fe44afb8f7e59508c9b1e708d1ef73825b8"
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 3,
+    "tokens": 51,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      413.7388998642564,
+      445.36420004442334,
+      420.7691000774503,
+      419.04429998248816,
+      445.8932001143694
+    ],
+    "median_ms": 420.7691000774503,
+    "tokens_per_second": 121.20661899985649,
+    "peak_allocated_mib": 1001.49365234375,
+    "peak_reserved_mib": 1016.0,
+    "output_sha256": "01d4eda22044824d4912988ea569f646fb048ab7612d529621df36cc6d3cf970"
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 4,
+    "tokens": 68,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      424.4866999797523,
+      423.7172002904117,
+      421.4304001070559,
+      440.20699989050627,
+      543.293799739331
+    ],
+    "median_ms": 424.4866999797523,
+    "tokens_per_second": 160.19347603409847,
+    "peak_allocated_mib": 1003.88818359375,
+    "peak_reserved_mib": 1016.0,
+    "output_sha256": "2efae620a88f448530ff7053bbc6926ec995a38f1665076a9a65da07497648d6"
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 5,
+    "tokens": 85,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      474.55669986084104,
+      444.308300036937,
+      463.69520016014576,
+      477.9691998846829,
+      500.6026001647115
+    ],
+    "median_ms": 474.55669986084104,
+    "tokens_per_second": 179.1145294649204,
+    "peak_allocated_mib": 1005.318359375,
+    "peak_reserved_mib": 1016.0,
+    "output_sha256": "034056a3155fbb24f6f65c6f5166588ffc5511384f329dcf8d7e1a1428145d16"
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 6,
+    "tokens": 102,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      543.7431000173092,
+      463.20849983021617,
+      435.4440001770854,
+      462.63840002939105,
+      447.1812001429498
+    ],
+    "median_ms": 462.63840002939105,
+    "tokens_per_second": 220.47456500264573,
+    "peak_allocated_mib": 1006.779296875,
+    "peak_reserved_mib": 1018.0,
+    "output_sha256": "ad526378e5cccddc4d9a2ac30f87d8a222976f31c4f1a9ec474505b025735ec6"
+  },
+  {
+    "mode": "stream",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "batch": 7,
+    "tokens": 119,
+    "weights_mib": 2091.08984375,
+    "times_ms": [
+      476.4960999600589,
+      445.522699970752,
+      502.8381999582052,
+      459.3870001845062,
+      462.5439001247287
+    ],
+    "median_ms": 462.5439001247287,
+    "tokens_per_second": 257.27287716454737,
+    "peak_allocated_mib": 1008.541015625,
+    "peak_reserved_mib": 1018.0,
+    "output_sha256": "d66826dfabd3083cd906d36b34e09e333de3a1568d85cd0aebe2bf2dc6655d42"
+  },
+  {
+    "mode": "stream",
+    "batch": 8,
+    "status": "oom",
+    "detail": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 5.94 GiB is free. 1024.00 MiB allowed; Of the allocated memory 1008.54 MiB is allocated by PyTorch, and 3.46 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+  }
+]
