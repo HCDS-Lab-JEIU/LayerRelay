@@ -10,8 +10,9 @@ import torch
 from torch import nn
 from transformers import T5Config
 
-from benchmark_t5 import Block, FinalNorm, MIB, WEIGHTS, make_reader
-from streaming import StreamingModel
+from .benchmark_paths import EMBEDDING
+from .benchmark_t5 import Block, FinalNorm, MIB, WEIGHTS, make_reader
+from layerrelay.streaming import StreamingModel
 
 
 def load_tensor(file, header, base, key):
@@ -43,7 +44,7 @@ def main():
         parser.error("--runs and --max-batch must be positive")
     if args.mode == "stream":
         torch.cuda.set_per_process_memory_fraction(1024 * MIB / torch.cuda.get_device_properties(0).total_memory)
-    sample = torch.load(Path(__file__).with_name("t5-fox-embedding.pt"), weights_only=True)
+    sample = torch.load(EMBEDDING, weights_only=True)
     ids = sample["input_ids"]
     config = T5Config(vocab_size=32128, d_model=4096, d_kv=64, d_ff=10240,
                       num_layers=5, num_heads=64, feed_forward_proj="gated-gelu", is_decoder=False)

@@ -10,8 +10,8 @@ import torch
 from torch import nn
 from torch.func import functional_call
 
-from execution_profile import block_call_counts
-from scheduler import assign_slots, preferred_group, schedule
+from .execution_profile import block_call_counts
+from .scheduler import assign_slots, preferred_group, schedule
 
 
 def layout(module):

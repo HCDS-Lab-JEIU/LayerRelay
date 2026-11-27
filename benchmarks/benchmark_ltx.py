@@ -8,7 +8,7 @@ import sys
 import tempfile
 from time import perf_counter
 
-from benchmark_paths import HERE, LTX
+from .benchmark_paths import ROOT, EMBEDDING, LTX
 sys.path.insert(0, str(LTX / ".deps"))
 sys.path.append(str(LTX.parent.parent / "shared-models/Wan/.deps"))
 
@@ -19,7 +19,7 @@ from diffusers import (AutoencoderKLLTXVideo, FlowMatchEulerDiscreteScheduler,
                        LTXConditionPipeline, LTXVideoTransformer3DModel)
 from diffusers.loaders.single_file_utils import convert_ltx_transformer_checkpoint_to_diffusers
 
-from streaming import StreamingModel, write_layer
+from layerrelay.streaming import StreamingModel, write_layer
 
 MIB = 2**20
 TIMES = [1000, 993.7, 987.5, 981.2, 975, 909.4, 725]
@@ -151,7 +151,7 @@ def measure(model, sample, runner=None):
 def main():
     torch.set_num_threads(4)
     torch.cuda.set_per_process_memory_fraction(1024*MIB/torch.cuda.get_device_properties(0).total_memory)
-    sample = torch.load(HERE / "t5-fox-embedding.pt", weights_only=True)
+    sample = torch.load(EMBEDDING, weights_only=True)
     model = transformer()
     calls = profile(model, sample)
     print("Observed block calls before loading weights:", calls, flush=True)
@@ -163,11 +163,11 @@ def main():
     model.transformer_blocks = nn.ModuleList()
     model.load_state_dict(endpoints, assign=True)
     model.cuda()
-    cache = HERE / ".cache"
+    cache = ROOT / ".cache"
     cache.mkdir(exist_ok=True)
     report = dict(gpu=torch.cuda.get_device_name(), shape=[65,256,320], seed=42,
                   prompt=sample["prompt"], timesteps=TIMES, calls=calls, trials=[])
-    output = HERE / "ltx-denoising-comparison.json"
+    output = cache / "ltx-denoising-comparison.json"
     with tempfile.TemporaryDirectory(dir=cache) as directory:
         paths = []
         for i, block in enumerate(blocks):

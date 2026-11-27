@@ -15,8 +15,8 @@ from torch import nn
 from transformers import T5Config
 from transformers.models.t5.modeling_t5 import T5Block, T5LayerNorm
 
-from streaming import StreamingModel, layout
-from benchmark_paths import LTX
+from layerrelay.streaming import StreamingModel, layout
+from .benchmark_paths import LTX
 
 WEIGHTS = LTX / "models/text_encoders/t5xxl_fp16.safetensors"
 MIB = 2**20
@@ -131,6 +131,7 @@ def main():
               f"reserved_mib={reserved:.1f} device_sampled_peak_mib={max(samples):.1f}", flush=True)
     print(f"shape={tuple(cpu.shape)} dtype={cpu.dtype} sha256={hashlib.sha256(cpu.numpy().tobytes()).hexdigest()}")
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"prompt": args.prompt, "input_ids": ids, "last_hidden_state": cpu}, args.output)
     pynvml.nvmlShutdown()
 

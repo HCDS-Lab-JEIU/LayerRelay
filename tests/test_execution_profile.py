@@ -3,8 +3,8 @@ import unittest
 import torch
 from torch import nn
 
-from execution_profile import block_call_counts
-from streaming import StreamingModel
+from layerrelay.execution_profile import block_call_counts
+from layerrelay.streaming import StreamingModel
 
 
 class Pipeline(nn.Module):

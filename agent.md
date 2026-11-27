@@ -4,12 +4,12 @@
 
 | 파일 | 담당 동작 |
 | --- | --- |
-| `streaming.py` | 블록 레이아웃·샤드 기록, 고정 페이지 호스트 버퍼, GPU 슬롯, CUDA 이벤트, 캐시 무효화 |
-| `scheduler.py` | 바이트 예산에 맞는 연속 블록 묶음과 슬롯 수 결정, 재사용 비용에 따른 상주 묶음 선택 |
-| `execution_profile.py` | 같은 모듈 인스턴스에 대한 FX 호출 횟수 집계 |
-| `demo.py`, `test_execution_profile.py` | 전체 상주 출력과의 비교, 프로파일 집계·입력 의존 분기 검증 |
-| `benchmark_paths.py` | 독립 클론과 AITools 작업공간의 선택적 모델 자산 경로 |
-| `benchmark_t5.py`, `compare_t5.py`, `benchmark_ltx.py` | 실제 체크포인트의 메모리·시간·출력 검증 |
+| `layerrelay/streaming.py` | 블록 레이아웃·샤드 기록, 고정 페이지 호스트 버퍼, GPU 슬롯, CUDA 이벤트, 캐시 무효화 |
+| `layerrelay/scheduler.py` | 바이트 예산에 맞는 연속 블록 묶음과 슬롯 수 결정, 재사용 비용에 따른 상주 묶음 선택 |
+| `layerrelay/execution_profile.py` | 같은 모듈 인스턴스에 대한 FX 호출 횟수 집계 |
+| `examples/demo.py`, `tests/test_execution_profile.py` | 전체 상주 출력과의 비교, 프로파일 집계·입력 의존 분기 검증 |
+| `benchmarks/benchmark_paths.py` | 독립 클론과 AITools 작업공간의 선택적 모델 자산 경로 |
+| `benchmarks/benchmark_t5.py`, `benchmarks/compare_t5.py`, `benchmarks/benchmark_ltx.py` | 실제 체크포인트의 메모리·시간·출력 검증 |
 
 ## 실행기 변경 시
 
@@ -23,9 +23,9 @@
 저장소 루트에서 아래 명령을 실행합니다. AITools Windows 작업공간에서는 상위 프로젝트가 지정한 `translator` Conda 인터프리터를 명시합니다.
 
 ```sh
-python -m unittest -v test_execution_profile
-python demo.py --device cpu --pool-mib 6 --verify
-python demo.py --device cuda --pool-mib 6 --verify
+python -m unittest discover -s tests -v
+python -m examples.demo --device cpu --pool-mib 6 --verify
+python -m examples.demo --device cuda --pool-mib 6 --verify
 ```
 
 스케줄링 변경은 동일한 입력·가중치에서 출력 일치와 실제 전송 바이트를 비교합니다. 반복 호출이 중요한 경우 첫 호출 시간과 이후 스텝 중앙값을 따로 기록합니다. 저장소의 JSON은 완료된 실험 기록이므로 새 실험의 설정이나 결과가 다르면 별도 경로에 저장합니다.

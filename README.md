@@ -2,6 +2,18 @@
 
 LayerRelay는 GPU 메모리보다 큰 PyTorch 모델을 순차 블록 단위로 추론합니다. 입력·출력 모듈은 GPU에 두고 중간 가중치는 디스크에서 읽어 고정 크기의 GPU 슬롯에 복사합니다. 디노이징처럼 같은 블록을 여러 번 호출하면 슬롯에 남긴 가중치를 다음 스텝에 재사용합니다.
 
+## 프로젝트 구조
+
+```text
+layerrelay/           추론 실행기, 스케줄러, 실행 구조 분석
+examples/             모델 다운로드 없이 실행하는 데모
+benchmarks/           T5·LTX 실험과 모델 경로 설정
+  results/t5/         T5 측정 기록
+  results/ltx/        LTX 디노이징 측정 기록
+tests/                회귀 테스트
+models/               로컬 임베딩과 임시 샤드 (Git 제외)
+```
+
 ## 설치와 첫 실행
 
 Python 3.11과 PyTorch 2.8에서 검증했습니다. 저장소를 클론한 뒤 선택한 Python 환경에서 실행하세요. GPU를 사용할 때는 [PyTorch 설치 안내](https://pytorch.org/get-started/locally/)에서 환경에 맞는 CUDA 빌드를 선택하세요.
@@ -10,13 +22,13 @@ Python 3.11과 PyTorch 2.8에서 검증했습니다. 저장소를 클론한 뒤 
 git clone https://github.com/HCDS-Lab-JEIU/LayerRelay.git
 cd LayerRelay
 python -m pip install torch numpy
-python demo.py --device cpu --pool-mib 6 --verify
+python -m examples.demo --device cpu --pool-mib 6 --verify
 ```
 
 CUDA 환경에서는 다음 명령을 사용합니다.
 
 ```sh
-python demo.py --device cuda --pool-mib 6 --verify
+python -m examples.demo --device cuda --pool-mib 6 --verify
 ```
 
 데모가 임시 가중치 파일을 생성하므로 별도의 체크포인트 다운로드 없이 실행할 수 있습니다. 크기가 다른 잔차 블록 18개를 스트리밍하고, 배치 1·4에서 전체 상주 모델과 결과가 일치하는지 검사합니다. 출력에는 슬롯 수, 슬롯당 바이트, 배치별 최대 절대 오차가 표시됩니다.
@@ -42,6 +54,8 @@ GPU에는 하나의 바이트 텐서를 할당한 뒤 슬롯별로 나눕니다.
 어댑터에 실행 구조가 있으면 `execution_model`로 레이어별 횟수를 자동 계산할 수 있습니다. 아래에서 `pipeline`은 동일한 `meta` 블록 인스턴스를 등록한 추론용 `nn.Module`이고, `steps`는 그 `forward`의 인자입니다.
 
 ```python
+from layerrelay import StreamingModel
+
 runner = StreamingModel(input_layer, output_layer, blocks, paths, budget,
                         execution_model=pipeline, concrete_args={"steps": 30})
 print(runner.expected_calls)
@@ -74,20 +88,22 @@ LTX-Video/
 
 ```powershell
 $env:LAYERRELAY_LTX_DIR = 'D:\models\LTX-Video'
-python benchmark_t5.py --runs 1 --output t5-fox-embedding.pt
-python compare_t5.py resident
-python compare_t5.py stream
-python benchmark_ltx.py
+python -m benchmarks.benchmark_t5 --runs 1 --output models/t5-fox-embedding.pt
+python -m benchmarks.compare_t5 resident
+python -m benchmarks.compare_t5 stream
+python -m benchmarks.benchmark_ltx
 ```
 
 첫 명령은 뒤의 실험에 필요한 프롬프트 임베딩을 만듭니다. T5 비교는 같은 5개 블록의 전체 상주와 1 GiB 제한 스트리밍을 측정합니다. LTX 비교는 28개 블록을 FP16으로 변환하고 동일한 입력에서 7스텝 디노이징을 수행합니다. 실행 중 임시 디스크 공간 약 3.5 GiB가 추가로 필요합니다.
 
-RTX 2070 SUPER에서 LTX 스텝 2~7의 중앙값은 매번 재전송할 때 0.941초, 블록 0·1을 유지할 때 0.897초였습니다. 두 방식 모두 PyTorch 최대 예약 VRAM은 688 MiB였습니다. 체크포인트 변환과 VAE 디코딩은 이 시간에서 제외됩니다. [LTX 측정 원본](ltx-denoising-comparison.json)
+LTX를 다시 측정하면 결과는 `.cache/ltx-denoising-comparison.json`에 저장됩니다. 기존 측정 기록은 `benchmarks/results/`에서 확인할 수 있습니다.
+
+RTX 2070 SUPER에서 LTX 스텝 2~7의 중앙값은 매번 재전송할 때 0.941초, 블록 0·1을 유지할 때 0.897초였습니다. 두 방식 모두 PyTorch 최대 예약 VRAM은 688 MiB였습니다. 체크포인트 변환과 VAE 디코딩은 이 시간에서 제외됩니다. [LTX 측정 원본](benchmarks/results/ltx/ltx-denoising-comparison.json)
 
 ## 기존 모델 연결
 
 - 모델을 입력 모듈, 순서가 정해진 중간 블록들, 출력 모듈로 나눕니다. 각 중간 블록은 텐서 하나를 받아 다음 블록에 전달할 텐서를 반환해야 합니다. 블록 내부의 잔차 연결은 사용할 수 있습니다.
 - 기존 체크포인트에서 중간 블록 하나씩 CPU에 복원하고 `write_layer(path, module)`로 저장합니다. 변환기의 CPU 메모리 사용량은 원본 체크포인트의 부분 로딩 지원 여부에 따라 달라집니다.
-- 동일한 구조·dtype의 중간 블록을 `with torch.device("meta"):` 안에서 생성합니다. 학습된 입력·출력 모듈과 순서대로 나열한 템플릿·파일 경로를 `StreamingModel(input_layer, output_layer, layers, paths, budget, device)`에 전달하고 `runner(inputs)`를 호출합니다. 실행 가능한 연결 예시는 [demo.py](demo.py)에 있습니다.
+- 동일한 구조·dtype의 중간 블록을 `with torch.device("meta"):` 안에서 생성합니다. 학습된 입력·출력 모듈과 순서대로 나열한 템플릿·파일 경로를 `StreamingModel(input_layer, output_layer, layers, paths, budget, device)`에 전달하고 `runner(inputs)`를 호출합니다. 실행 가능한 연결 예시는 [demo.py](examples/demo.py)에 있습니다.
 - 대상은 dense 파라미터·버퍼를 사용하는 추론 전용 블록입니다. 블록의 forward는 가중치를 변경하거나 가중치 뷰를 출력으로 넘기지 않아야 합니다. 여러 블록에 걸친 스킵 연결, 토큰별 KV 캐시, 모델별 마스크·위치 인자는 별도 어댑터가 필요합니다.
 - GPU 예산 `budget`은 **중간 가중치 풀의 바이트 한도**입니다. 입출력 가중치, 활성값, CUDA 작업 공간은 별도로 남겨 두세요. CUDA 모드에서는 같은 크기의 고정 페이지 호스트 메모리도 확보합니다.

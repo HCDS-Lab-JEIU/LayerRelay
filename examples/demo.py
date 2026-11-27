@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from streaming import StreamingModel, write_layer
+from layerrelay.streaming import StreamingModel, write_layer
 
 
 class ResidualBlock(nn.Module):
@@ -33,7 +33,7 @@ def main():
     input_layer = nn.Linear(args.width, args.width)
     output_layer = nn.Linear(args.width, 8)
     templates, paths, reference = [], [], []
-    models = Path(__file__).resolve().parent / "models"
+    models = Path(__file__).resolve().parents[1] / "models"
     models.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=models) as directory, torch.inference_mode():
         for i in range(args.layers):
