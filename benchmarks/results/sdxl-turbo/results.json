@@ -1,0 +1,574 @@
+{
+  "bounds": {
+    "relay": {
+      "low": 7,
+      "high": 8,
+      "resident_budget_mib": 0,
+      "first_image_seconds": [
+        35.77700190000178,
+        29.175912199993036
+      ],
+      "median_seconds": 32.47645704999741
+    },
+    "accelerate": {
+      "low": 8,
+      "high": 9,
+      "resident_budget_mib": 4480,
+      "first_image_seconds": [
+        219.04972680000355,
+        145.2529966000002
+      ],
+      "median_seconds": 182.15136170000187
+    },
+    "mmgp": {
+      "low": 14,
+      "high": 15,
+      "resident_budget_mib": 4413,
+      "first_image_seconds": [
+        80.87041580000368,
+        102.79042920000211
+      ],
+      "median_seconds": 91.8304225000029
+    },
+    "mmgp-mapped": {
+      "low": 7,
+      "high": 8,
+      "resident_budget_mib": 4413,
+      "first_image_seconds": [
+        21.826824300005683,
+        24.235967400003574
+      ],
+      "median_seconds": 23.03139585000463
+    }
+  },
+  "runs": [
+    {
+      "status": "ok",
+      "method": "relay",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5309.41845703125,
+      "reserved_gpu_mib": 5630.0,
+      "peak_private_mib": 7941.29296875,
+      "peak_working_set_mib": 3466.3984375,
+      "seconds": 48.11211370000092,
+      "setup_seconds": 4.945781699992949,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "pool_mib": 4602.6953125,
+        "slots": 1
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "relay",
+      "ram_gib": 7,
+      "exit_code": 1,
+      "error": "torch.AcceleratorError: CUDA error: out of memory",
+      "stage": "STAGE denoising"
+    },
+    {
+      "status": "ok",
+      "method": "relay",
+      "ram_gib": 8,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5309.41845703125,
+      "reserved_gpu_mib": 5630.0,
+      "peak_private_mib": 7929.07421875,
+      "peak_working_set_mib": 3471.75,
+      "seconds": 35.77700190000178,
+      "setup_seconds": 4.612404400002561,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "pool_mib": 4602.6953125,
+        "slots": 1
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "relay",
+      "ram_gib": 7,
+      "exit_code": 1,
+      "error": "torch.AcceleratorError: CUDA error: out of memory",
+      "stage": "STAGE denoising"
+    },
+    {
+      "status": "ok",
+      "method": "relay",
+      "ram_gib": 8,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5309.41845703125,
+      "reserved_gpu_mib": 5630.0,
+      "peak_private_mib": 7937.15234375,
+      "peak_working_set_mib": 3467.46484375,
+      "seconds": 29.175912199993036,
+      "setup_seconds": 4.299811999997473,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "pool_mib": 4602.6953125,
+        "slots": 1
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "ok",
+      "method": "accelerate",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5338.3525390625,
+      "reserved_gpu_mib": 5490.0,
+      "peak_private_mib": 8675.015625,
+      "peak_working_set_mib": 3466.83984375,
+      "seconds": 213.59587649999594,
+      "setup_seconds": 190.560358799994,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4508.583999633789
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "ok",
+      "method": "accelerate",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5309.703125,
+      "reserved_gpu_mib": 5444.0,
+      "peak_private_mib": 8765.35546875,
+      "peak_working_set_mib": 3467.328125,
+      "seconds": 258.0478841000004,
+      "setup_seconds": 235.9517465000099,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4480.0
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "accelerate",
+      "ram_gib": 8,
+      "exit_code": 3221225477,
+      "error": "Windows access violation (0xC0000005); cause not established",
+      "stage": "STAGE denoising"
+    },
+    {
+      "status": "ok",
+      "method": "accelerate",
+      "ram_gib": 9,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5309.703125,
+      "reserved_gpu_mib": 5444.0,
+      "peak_private_mib": 8768.73828125,
+      "peak_working_set_mib": 3485.23046875,
+      "seconds": 219.04972680000355,
+      "setup_seconds": 199.68398899999738,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4480.0
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "accelerate",
+      "ram_gib": 8,
+      "exit_code": 3221225477,
+      "error": "Windows access violation (0xC0000005); cause not established",
+      "stage": "STAGE denoising"
+    },
+    {
+      "status": "ok",
+      "method": "accelerate",
+      "ram_gib": 9,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5309.703125,
+      "reserved_gpu_mib": 5444.0,
+      "peak_private_mib": 8757.58203125,
+      "peak_working_set_mib": 3479.72265625,
+      "seconds": 145.2529966000002,
+      "setup_seconds": 124.18752310000127,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4480.0
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "ok",
+      "method": "mmgp",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5401.1748046875,
+      "reserved_gpu_mib": 5610.0,
+      "peak_private_mib": 14539.26953125,
+      "peak_working_set_mib": 7951.43359375,
+      "seconds": 32.36742239999876,
+      "setup_seconds": 23.21600600000238,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4508.583999633789
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "ok",
+      "method": "mmgp",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5308.2216796875,
+      "reserved_gpu_mib": 5592.0,
+      "peak_private_mib": 14677.03515625,
+      "peak_working_set_mib": 8157.3515625,
+      "seconds": 47.55526690000261,
+      "setup_seconds": 36.20435559999896,
+      "rgb_sha256": "0e48b9f65b1630720cad200fa5a6ab018f08ff1c6a9c7281e0387fa1460740bd",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "724e35fac81819589081884f4d1dedb9230d6875f09b60c501a8643d621f4570",
+        "d5cd51002e4125885fdc772da3a3d50d46971af02e3174ad5a7d7dfce8873f2b",
+        "6f050b39031edd13efbb8784dbafbf496c1613a60185c911a096ef0f5ce89936"
+      ],
+      "settings": {
+        "resident_mib": 4416.99951171875
+      },
+      "matches_reference": false
+    },
+    {
+      "status": "ok",
+      "method": "mmgp",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5312.58642578125,
+      "reserved_gpu_mib": 5592.0,
+      "peak_private_mib": 14674.62890625,
+      "peak_working_set_mib": 8130.1796875,
+      "seconds": 56.121795300001395,
+      "setup_seconds": 42.371907900000224,
+      "rgb_sha256": "69bf4c9a7d435988ab56c66e6d808ab772900f200999e565ac0b9fc791e3c2a6",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "2932a1591716820db6fdb853d501a69084c2b9f062aa33161dbbd1e4f3ee024d",
+        "73256b84b1541080d8615f4fc10e9f039ec331c966d2be5b015bd5580930d515"
+      ],
+      "settings": {
+        "resident_mib": 4420.99609375
+      },
+      "matches_reference": false
+    },
+    {
+      "status": "ok",
+      "method": "mmgp",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5305.1298828125,
+      "reserved_gpu_mib": 5572.0,
+      "peak_private_mib": 14657.45703125,
+      "peak_working_set_mib": 8104.1796875,
+      "seconds": 52.948742499997024,
+      "setup_seconds": 43.73112240000046,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4412.835708618164
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "mmgp",
+      "ram_gib": 14,
+      "exit_code": 3221225477,
+      "error": "Windows access violation (0xC0000005); cause not established",
+      "stage": "STAGE weight placement"
+    },
+    {
+      "status": "ok",
+      "method": "mmgp",
+      "ram_gib": 15,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5305.1298828125,
+      "reserved_gpu_mib": 5572.0,
+      "peak_private_mib": 14653.953125,
+      "peak_working_set_mib": 8080.875,
+      "seconds": 80.87041580000368,
+      "setup_seconds": 65.77014639999834,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4412.835708618164
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "mmgp",
+      "ram_gib": 14,
+      "exit_code": 3221225477,
+      "error": "Windows access violation (0xC0000005); cause not established",
+      "stage": "STAGE weight placement"
+    },
+    {
+      "status": "ok",
+      "method": "mmgp",
+      "ram_gib": 15,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5305.1298828125,
+      "reserved_gpu_mib": 5572.0,
+      "peak_private_mib": 14968.1484375,
+      "peak_working_set_mib": 8104.81640625,
+      "seconds": 102.79042920000211,
+      "setup_seconds": 86.79678129999957,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4412.835708618164
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "ok",
+      "method": "mmgp-mapped",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5401.1748046875,
+      "reserved_gpu_mib": 5610.0,
+      "peak_private_mib": 7974.68359375,
+      "peak_working_set_mib": 6536.51953125,
+      "seconds": 66.05665240000235,
+      "setup_seconds": 53.9341631999996,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4508.583999633789
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "ok",
+      "method": "mmgp-mapped",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5308.2216796875,
+      "reserved_gpu_mib": 5592.0,
+      "peak_private_mib": 8015.48828125,
+      "peak_working_set_mib": 6578.5859375,
+      "seconds": 23.67381419999583,
+      "setup_seconds": 11.985613199998625,
+      "rgb_sha256": "0e48b9f65b1630720cad200fa5a6ab018f08ff1c6a9c7281e0387fa1460740bd",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "724e35fac81819589081884f4d1dedb9230d6875f09b60c501a8643d621f4570",
+        "d5cd51002e4125885fdc772da3a3d50d46971af02e3174ad5a7d7dfce8873f2b",
+        "6f050b39031edd13efbb8784dbafbf496c1613a60185c911a096ef0f5ce89936"
+      ],
+      "settings": {
+        "resident_mib": 4416.99951171875
+      },
+      "matches_reference": false
+    },
+    {
+      "status": "ok",
+      "method": "mmgp-mapped",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5312.58642578125,
+      "reserved_gpu_mib": 5592.0,
+      "peak_private_mib": 8007.0703125,
+      "peak_working_set_mib": 6561.91015625,
+      "seconds": 21.98378340000636,
+      "setup_seconds": 10.4714762000076,
+      "rgb_sha256": "69bf4c9a7d435988ab56c66e6d808ab772900f200999e565ac0b9fc791e3c2a6",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "2932a1591716820db6fdb853d501a69084c2b9f062aa33161dbbd1e4f3ee024d",
+        "73256b84b1541080d8615f4fc10e9f039ec331c966d2be5b015bd5580930d515"
+      ],
+      "settings": {
+        "resident_mib": 4420.99609375
+      },
+      "matches_reference": false
+    },
+    {
+      "status": "ok",
+      "method": "mmgp-mapped",
+      "ram_gib": 24,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5305.1298828125,
+      "reserved_gpu_mib": 5572.0,
+      "peak_private_mib": 8012.76953125,
+      "peak_working_set_mib": 6598.3671875,
+      "seconds": 19.279107700000168,
+      "setup_seconds": 8.974052100005792,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4412.835708618164
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "mmgp-mapped",
+      "ram_gib": 7,
+      "exit_code": 1,
+      "error": "RuntimeError: CUDA error: CUBLAS_STATUS_EXECUTION_FAILED when calling `cublasSgemm( handle, opa, opb, m, n, k, &alpha, a, lda, b, ldb, &beta, c, ldc)`",
+      "stage": "STAGE denoising"
+    },
+    {
+      "status": "ok",
+      "method": "mmgp-mapped",
+      "ram_gib": 8,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5305.1298828125,
+      "reserved_gpu_mib": 5572.0,
+      "peak_private_mib": 7985.98828125,
+      "peak_working_set_mib": 6633.421875,
+      "seconds": 21.826824300005683,
+      "setup_seconds": 10.228166900007636,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4412.835708618164
+      },
+      "matches_reference": true
+    },
+    {
+      "status": "failed",
+      "method": "mmgp-mapped",
+      "ram_gib": 7,
+      "exit_code": 1,
+      "error": "torch.AcceleratorError: CUDA error: out of memory",
+      "stage": "STAGE denoising"
+    },
+    {
+      "status": "ok",
+      "method": "mmgp-mapped",
+      "ram_gib": 8,
+      "gpu_limit_mib": 5632,
+      "peak_gpu_mib": 5305.1298828125,
+      "reserved_gpu_mib": 5572.0,
+      "peak_private_mib": 7986.953125,
+      "peak_working_set_mib": 6569.52734375,
+      "seconds": 24.235967400003574,
+      "setup_seconds": 11.60510179999983,
+      "rgb_sha256": "7f7c09e6b26afb3b2a6ae81bef23c4b15935293094d43ab58c3cbf5b59cf1486",
+      "latent_sha256": [
+        "3226dbd89c405f0f8fd3469fcbff99cddc5b92db974bbc43b3a57be5ad5d2b76",
+        "d2619d985f0a3af1fc028e522e2048d9fa36ac940e71e7aea92cfe89b481f39d",
+        "a6f6e5649d412cb7b57d11d6d2c2511d9ae69f823163aa92fa2c91dac011212a",
+        "7bec69e7ca409bea6f561b1911c1a3d27d8cc1a334a664edde7d329b2535d6d1"
+      ],
+      "settings": {
+        "resident_mib": 4412.835708618164
+      },
+      "matches_reference": true
+    }
+  ],
+  "checkpoint": "stabilityai/sdxl-turbo",
+  "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+  "seed": 42,
+  "prompt": "A photograph of a red fox standing in fresh snow in a pine forest, soft morning light, detailed wildlife photography",
+  "width": 512,
+  "height": 512,
+  "steps": 4,
+  "guidance_scale": 0,
+  "dtype": "float32",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "gpu_limit_mib": 5632,
+  "weight_bytes": {
+    "text_encoder": 492241920,
+    "text_encoder_2": 2778639360,
+    "unet": 10269854736,
+    "vae": 334615452
+  },
+  "packages": {
+    "torch": "2.8.0+cu126",
+    "diffusers": "0.38.0",
+    "transformers": "5.22.2",
+    "accelerate": "1.16.0",
+    "mmgp": "3.8.2"
+  }
+}

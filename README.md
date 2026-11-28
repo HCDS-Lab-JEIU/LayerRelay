@@ -28,6 +28,8 @@ python -m examples.demo --device cuda --pool-mib 10 --pool-policy nodes --reader
 
 [이미지 생성 실험의 입력·출력, 추론 시간과 메모리 비교 보기](#이미지-한-장을-만드는-데-필요한-시간과-메모리)
 
+[8 GiB 그래픽카드에서 13.88 GB SDXL-Turbo를 실행한 최소 RAM 실험](#sdxl-turbo-ram)
+
 ## 프로젝트 구조
 
 ```text
@@ -350,6 +352,37 @@ Accelerate와 비교하면 피크 차이가 0.10 MiB였고, 첫 이미지까지�
 MMGP와 Accelerate에는 같은 U-Net 호출 순서로 실제 파라미터를 가진 모듈을 배치하는 실험 어댑터를 썼습니다. CPU에서 작은 입력으로 순서를 확인한 뒤 GPU 상주량 후보를 3스텝과 VAE 디코딩으로 보정했습니다. 최종 50스텝의 첫 장 시간에는 선택한 배치의 초기화와 파일 준비가 포함되며, 후보 탐색은 제외했습니다. Windows 작업 집합은 파일 매핑을 포함할 수 있고, 전용 커밋은 RAM과 페이지 파일에서 보장하는 프로세스 전용 메모리입니다. 12 GiB 상한은 전용 커밋에 적용됩니다. GPU 피크는 추론 중 PyTorch 최대 할당량입니다.
 
 각 방식은 새 프로세스 한 개에서 첫 장과 반복 두 장을 생성했습니다. OS 파일 캐시는 유지했습니다. 재현 명령은 `python -m benchmarks.match_sd15`입니다. [회차별 측정·보정·출력 원자료](benchmarks/results/sd15/matched.json) · [보정 및 측정 실행기](benchmarks/match_sd15.py)
+
+<a id="sdxl-turbo-ram"></a>
+
+## 8 GiB 그래픽카드에서 SDXL-Turbo를 실행하는 데 필요한 RAM
+
+Stability AI의 SDXL-Turbo 체크포인트에서 FP32 텐서 페이로드는 총 **13.88 GB**입니다. U-Net만 **10.27 GB**여서 RTX 2070 SUPER의 8 GiB VRAM을 넘습니다. 텍스트 인코더 두 개는 CPU에서 차례로 실행하고, 세 방식 모두 U-Net 연산과 VAE 디코딩을 GPU에서 수행했습니다. 체크포인트의 Euler Ancestral 스케줄러, 512×512, 4스텝, 배치 1, 시드 42, 분류기 없는 가이던스 비활성 조건입니다. [공식 모델 카드](https://huggingface.co/stabilityai/sdxl-turbo) · [고정 버전](https://huggingface.co/stabilityai/sdxl-turbo/tree/71153311d3dbb46851df1931d3ca6e939de83304)
+
+**입력** · “A photograph of a red fox standing in fresh snow in a pine forest, soft morning light, detailed wildlife photography”
+
+![RTX 2070 SUPER에서 LayerRelay로 생성한 눈 쌓인 숲의 붉은여우](benchmarks/results/sdxl-turbo/output.png)
+
+| 가중치 공급 방식 | 최저 완주 상한 / 인접 실패 상한 (GiB) | 최저 완주 상한에서 첫 이미지 (초, 2회 중앙값) | 각 회차 (초) | 실측 GPU 피크 (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| LayerRelay · 원본 파일 직접 읽기 | **8 / 7** | **32.48** | 35.78, 29.18 | 5,309.42 |
+| Accelerate · 부분 상주 + disk_offload | **9 / 8** | **182.15** | 219.05, 145.25 | 5,309.70 |
+| MMGP · 고정 페이지 RAM | **15 / 14** | **91.83** | 80.87, 102.79 | 5,305.13 |
+| MMGP · 원본 파일 메모리 매핑 | **8 / 7** | **23.03** | 21.83, 24.24 | 5,305.13 |
+
+![각 방식의 최소 완주 커밋 상한과 그 상한에서 첫 이미지까지의 시간](benchmarks/results/sdxl-turbo/boundaries.png)
+
+같은 **8 GiB** 상한에서 MMGP 파일 매핑은 첫 이미지가 LayerRelay보다 **9.45초** 빨랐습니다. 이때 프로세스의 최대 작업 집합(실제로 물리 메모리에 올라온 페이지)은 LayerRelay가 **3.39 GiB**, MMGP 파일 매핑이 **6.42–6.48 GiB**였습니다. 7 GiB에서는 두 방식 모두 디노이징 도중 실패했습니다. LayerRelay는 CUDA 메모리 부족, MMGP 파일 매핑은 cuBLAS 실행 오류와 CUDA 메모리 부족이 각각 기록됐습니다. Accelerate와 MMGP 고정 페이지 구성은 인접 실패 상한에서 Windows 접근 위반으로 종료됐으며, 이 종료 코드만으로 원인을 메모리 부족으로 확정할 수 없습니다.
+
+상한은 1 GiB 단위로 탐색하고 경계 양쪽을 각각 새 프로세스에서 재확인했습니다. 모든 방식에 동일한 PyTorch CUDA 할당기 상한 **5,632 MiB**를 적용했습니다. 표의 시간은 각 방식의 최소 상한에서 측정한 값이므로 서로 다른 RAM 조건을 반영합니다. Accelerate는 매번 빈 디렉토리에 오프로딩 파일을 만들었습니다. 이미 변환된 파일을 재사용할 때의 첫 장 지연은 별도 조건입니다. [전체 측정·실패 단계·GPU 피크·출력 해시](benchmarks/results/sdxl-turbo/results.json)
+
+Windows 실험 환경에서 `python -m benchmarks.sweep_sdxl --download`로 고정 체크포인트를 받고 재현할 수 있습니다. [비교 실행기](benchmarks/sweep_sdxl.py) · [모델 어댑터](benchmarks/sdxl_limit.py)
+
+**측정 경계.** 매번 새 프로세스를 띄워 첫 모델 파일을 열기 전에 Windows Job Object의 프로세스 전용 커밋 상한을 적용했습니다. 첫 이미지 시간은 로컬 체크포인트에서 텍스트 인코더를 읽기 시작한 시점부터 최종 RGB가 CPU에 도착할 때까지입니다. 모델 준비와 방법별 가중치 배치가 포함되며, 다운로드·라이브러리 임포트·PNG 저장은 제외했습니다. OS 파일 캐시는 유지했습니다. 전용 커밋 상한은 프로세스가 확보할 수 있는 전용 메모리를 제한합니다. 물리 RAM 용량, 파일 캐시, 드라이버를 포함한 시스템 전체 사용량과는 차이가 있습니다.
+
+**가중치 공급.** LayerRelay는 원본 safetensors에서 필요한 바이트를 최대 128 MiB의 호스트 버퍼로 읽고 GPU 슬롯에 복사합니다. 가장 큰 U-Net 스테이지가 4,602.70 MiB여서 4,608 MiB 풀에는 슬롯 하나가 들어갔습니다. Accelerate는 일부 가중치를 GPU에 두고 나머지에 공식 `disk_offload` 훅을 적용했습니다. MMGP는 두 구성으로 측정했습니다. 하나는 비상주 가중치를 고정 페이지 RAM에 준비하고, 다른 하나는 벤치마크 어댑터가 원본 파일을 읽기 전용으로 메모리 매핑해 MMGP에 공급하고 페이지 고정을 끕니다. 두 외부 방식 모두 U-Net의 기본 forward를 사용하며, GPU 상주량을 조절해 실측 피크를 맞췄습니다. 양자화와 저정밀 변환은 모두 껐습니다.
+
+**동일 출력 판정.** 각 디노이징 스텝의 FP32 잠재 텐서 네 개와 최종 RGB 픽셀의 SHA-256이 모두 기준 실행과 일치해야 성공으로 집계했습니다. 예를 들어 MMGP의 상주 예산을 4,417 MiB로 보정한 시도에서는 786,432개 RGB 채널 값 중 340개가 1만큼 달라 제외했습니다. 표에 사용한 MMGP 예산은 4,413 MiB입니다.
 
 ## 풀 크기 결정
 
