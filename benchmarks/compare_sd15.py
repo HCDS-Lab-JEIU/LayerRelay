@@ -1,0 +1,212 @@
+"""Compare Stable Diffusion v1.5 FP32 on one GPU using the same text, noise, scheduler and VAE."""
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from time import perf_counter
+from statistics import median
+
+import torch
+from torch import nn
+from PIL import Image, ImageDraw, ImageFont
+
+from .verify_vision import FinalImage, Stem, stream_blocks
+
+PROMPT = "A photograph of a red fox standing in fresh snow in a pine forest, soft morning light, detailed wildlife photography"
+METHODS = ("resident", "diffusers-prefetch", "relay-retain")
+MIB = 2**20
+REVISION = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+
+
+class ConditionalStage(nn.Module):
+    def __init__(self, block, role):
+        super().__init__()
+        self.block = block
+        self.role = role
+
+    def forward(self, state, temb, context):
+        x, skips = state
+        cond = {"encoder_hidden_states": context} if getattr(self.block, "has_cross_attention", False) else {}
+        if self.role == "down":
+            x, extra = self.block(x, temb=temb, **cond)
+            return x, skips + extra
+        if self.role == "mid":
+            return self.block(x, temb, **cond), skips
+        count = len(self.block.resnets)
+        x = self.block(x, temb=temb, res_hidden_states_tuple=skips[-count:], **cond)
+        return x, skips[:-count]
+
+
+def backend(unet, method, scratch):
+    if method == "relay-retain":
+        blocks = [ConditionalStage(b, "down") for b in unet.down_blocks]
+        blocks.append(ConditionalStage(unet.mid_block, "mid"))
+        blocks.extend(ConditionalStage(b, "up") for b in unet.up_blocks)
+        head = FinalImage(unet.conv_norm_out, unet.conv_act, unet.conv_out)
+        runner = stream_blocks(Stem(unet.conv_in), head, blocks, scratch, 2048)
+        unet.time_embedding.cuda()
+        def predict(x, t, context):
+            temb = unet.time_embedding(unet.time_proj(t.expand(x.shape[0])))
+            return runner(x, temb=temb, context=context)
+        return predict, runner
+    if method == "resident":
+        unet.cuda()
+    else:
+        from diffusers.hooks import apply_group_offloading
+        apply_group_offloading(unet, onload_device=torch.device("cuda:0"), offload_type="block_level",
+                               num_blocks_per_group=1, use_stream=True)
+    return lambda x, t, context: unet(x, t, encoder_hidden_states=context).sample, None
+
+
+def decode(vae, latent):
+    image = vae.decode(latent.cuda() / vae.config.scaling_factor).sample
+    if not torch.isfinite(image).all():
+        raise ValueError("Nonfinite VAE output")
+    return ((image[0].clamp(-1, 1)+1)*127.5).round().byte().permute(1,2,0).cpu().contiguous()
+
+
+def digest(tensor):
+    return hashlib.sha256(tensor.contiguous().numpy().tobytes()).hexdigest()
+
+
+@torch.inference_mode()
+def run(args, scratch):
+    from diffusers import AutoencoderKL, DDIMScheduler, UNet2DConditionModel
+    from transformers import CLIPTextModel, CLIPTokenizer
+
+    folder = args.checkpoint
+    tokenizer = CLIPTokenizer.from_pretrained(folder / "tokenizer", local_files_only=True)
+    text = CLIPTextModel.from_pretrained(folder / "text_encoder", local_files_only=True).eval()
+    vae = AutoencoderKL.from_pretrained(folder / "vae", local_files_only=True).eval().cuda()
+    unet = UNet2DConditionModel.from_pretrained(folder / "unet", local_files_only=True).eval()
+    sizes = {k: sum(p.numel()*p.element_size() for p in m.parameters())
+             for k,m in (("unet",unet),("vae",vae),("text_encoder",text))}
+    scheduler = DDIMScheduler.from_pretrained(folder / "scheduler", local_files_only=True)
+    predict, runner = backend(unet, args.method, scratch)
+    rows = []
+    run_hashes = []
+    for idx in range(args.runs):
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+        before = torch.cuda.memory_stats()
+        start = perf_counter()
+        ids = tokenizer(["", PROMPT], padding="max_length", max_length=77, truncation=True, return_tensors="pt").input_ids
+        context = text(ids).last_hidden_state.cuda()
+        scheduler.set_timesteps(50, device="cuda")
+        x = torch.randn((1,4,48,48), generator=torch.Generator(device="cuda").manual_seed(42), device="cuda")
+        x *= scheduler.init_noise_sigma
+        frames = [x.cpu()]
+        for t in scheduler.timesteps:
+            model_input = scheduler.scale_model_input(torch.cat([x,x]), t)
+            negative, positive = predict(model_input,t,context).chunk(2)
+            x = scheduler.step(negative+7.5*(positive-negative), t, x, eta=0).prev_sample
+            frames.append(x.cpu())
+        pixels = decode(vae,x)
+        torch.cuda.synchronize()
+        seconds = perf_counter()-start
+        after = torch.cuda.memory_stats()
+        rows.append(dict(seconds=seconds, peak_allocated_mib=after["allocated_bytes.all.peak"]/MIB,
+                         peak_reserved_mib=after["reserved_bytes.all.peak"]/MIB,
+                         cumulative_gib=(before["allocated_bytes.all.current"]+after["allocated_bytes.all.allocated"]
+                                         -before["allocated_bytes.all.allocated"])/2**30))
+        run_hashes.append(digest(pixels))
+        print(args.method,idx+1,rows[-1],flush=True)
+        del context, x, model_input, negative, positive
+    trajectory = torch.stack(frames)
+    if not torch.isfinite(trajectory).all() or len(set(run_hashes)) != 1:
+        raise ValueError("Non-finite trajectory or unstable repeated output")
+    refpath = args.work / "reference.pt"
+    if args.method == "resident":
+        torch.save((trajectory,pixels), refpath)
+    ref, ref_pixels = torch.load(refpath, map_location="cpu", weights_only=True)
+    if not torch.equal(ref[0], trajectory[0]):
+        raise ValueError("Seed mismatch")
+    images = {}
+    for step in (0,1,10,25,50):
+        image = pixels if step == 50 else decode(vae,trajectory[step])
+        Image.fromarray(image.numpy()).save(args.work / f"{args.method}-{step}.png")
+        images[step] = digest(image)
+    report = dict(method=args.method, checkpoint_revision=(folder/"revision.txt").read_text().strip() if (folder/"revision.txt").exists() else None,
+                  gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),scheduler="DDIM", steps=50,
+                  seed=42, width=384,height=384,dtype="float32",guidance=7.5,prompt=PROMPT,
+                  weight_bytes=sizes, runs=rows,warm_seconds=median(r["seconds"] for r in rows[1:]),
+                  max_abs_latent_error=(trajectory-ref).abs().max().item(),
+                  unequal_final_rgb_values=int((pixels!=ref_pixels).sum()),
+                  max_rgb_error=int((pixels.short()-ref_pixels.short()).abs().max()),
+                  image_sha256=images, run_rgb8_sha256=run_hashes)
+    if runner:
+        report.update(pool_limit_mib=2048,actual_pool_mib=runner.pool.numel()/MIB)
+    (args.work/f"{args.method}.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+
+
+def publish_results(work, output):
+    import matplotlib.pyplot as plt
+
+    output.mkdir(parents=True, exist_ok=True)
+    reports = [json.loads((work / f"{method}.json").read_text()) for method in METHODS]
+    (output / "results.json").write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8")
+    labels = {"resident": "Resident", "diffusers-prefetch": "Diffusers prefetch", "relay-retain": "LayerRelay"}
+    fig, axes = plt.subplots(1, 2, figsize=(9, 2.6), layout="constrained")
+    for ax, title, values in (
+        (axes[0], "Warm generation (s / image)", [r["warm_seconds"] for r in reports]),
+        (axes[1], "Peak allocated (GiB)", [max(v["peak_allocated_mib"] for v in r["runs"]) / 1024 for r in reports]),
+    ):
+        bars = ax.barh(range(len(reports)), values, color=["#71828a", "#da884c", "#19756d"])
+        ax.set_yticks(range(len(reports)), [labels[r["method"]] for r in reports] if ax is axes[0] else [])
+        ax.invert_yaxis()
+        ax.set_xlim(0, max(values) * 1.26)
+        ax.bar_label(bars, fmt="%.2f", padding=4)
+        ax.set_title(title)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(output / "performance.png", dpi=130)
+    plt.close(fig)
+    font = ImageFont.load_default(size=19)
+    for name, methods in (("layerrelay", ["relay-retain"]), ("others", METHODS[:2])):
+        gallery = Image.new("RGB", (1100, 44 + len(methods) * 192), "white")
+        draw = ImageDraw.Draw(gallery)
+        for column, step in enumerate((0, 1, 10, 25, 50)):
+            left = 162 + column * 188
+            draw.text((left + 90, 20), ("Input" if step == 0 else f"Step {step}"), font=font, fill="#283743", anchor="mm")
+            for row, method in enumerate(methods):
+                top = 42 + row * 192
+                if column == 0:
+                    draw.text((6, top + 90), labels[method], font=font, fill="#105d52", anchor="lm")
+                with Image.open(work / f"{method}-{step}.png") as tile:
+                    gallery.paste(tile.resize((180, 180), Image.Resampling.LANCZOS), (left, top))
+        gallery.save(output / f"gallery-{name}.png")
+    (output / "output.png").write_bytes((work / "relay-retain-50.png").read_bytes())
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--method", choices=METHODS)
+    p.add_argument("--runs", type=int, default=3)
+    p.add_argument("--checkpoint",type=Path, default=Path("models/sd15"))
+    p.add_argument("--work",type=Path,default=Path(".cache/sd15-comparison"))
+    p.add_argument("--download", action="store_true", help="Download the pinned FP32 components before running")
+    args=p.parse_args()
+    if args.runs<2:
+        p.error("At least one warm repeat is required")
+    args.work.mkdir(parents=True,exist_ok=True)
+    if args.download and not args.method:
+        from huggingface_hub import snapshot_download
+        snapshot_download("stable-diffusion-v1-5/stable-diffusion-v1-5", revision=REVISION,
+                          local_dir=args.checkpoint, allow_patterns=["scheduler/*.json", "tokenizer/*",
+                          "*/config.json", "text_encoder/model.safetensors", "unet/diffusion_pytorch_model.safetensors",
+                          "vae/diffusion_pytorch_model.safetensors"])
+        (args.checkpoint / "revision.txt").write_text(REVISION)
+    if args.method:
+        torch.set_num_threads(4)
+        with tempfile.TemporaryDirectory(dir=args.work) as tmp, torch.cuda.stream(torch.cuda.Stream()):
+            run(args, Path(tmp))
+    else:
+        for m in METHODS:
+            subprocess.run([sys.executable,"-m","benchmarks.compare_sd15",*sys.argv[1:],"--method",m],check=True)
+        publish_results(args.work, Path("benchmarks/results/sd15"))
+
+
+if __name__=="__main__":
+    main()

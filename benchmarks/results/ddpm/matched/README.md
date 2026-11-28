@@ -60,6 +60,9 @@ MMGP 3.8.2의 기본 모델 배치에서는 32~136 MiB 범위에서 시험한 �
 
 ```sh
 python -m benchmarks.match_ddpm suite --checkpoint models/ddpm-cifar10-32 --output .cache/ddpm-matched
+python -m benchmarks.ddpm_gallery --checkpoint models/ddpm-cifar10-32
 ```
 
 `suite`는 메모리 보정 후 선택한 설정을 새 프로세스에서 실행합니다. 이미 보정 결과가 있으면 `timings`로 측정만 다시 실행할 수 있습니다. [보정·측정 코드](../../../match_ddpm.py) · [회차별 결과와 보정 원본](matched-results.json)
+
+`ddpm_gallery`는 공개된 설정 11개를 다시 실행해 입력, 1·10·25·50스텝을 저장합니다. 각 행의 마지막 RGB 해시를 해당 설정의 기존 측정값과 대조합니다. Windows 외 환경에서는 `--font`로 한글을 지원하는 글꼴 경로를 지정하세요. [갤러리 검증값](gallery-verification.json)

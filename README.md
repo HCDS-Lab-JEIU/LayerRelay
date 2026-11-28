@@ -177,7 +177,16 @@ python -m benchmarks.verify_vision dinov2 models/dinov2-large
 | LayerRelay 메모리 제한 | 중간 가중치 풀 상한 64 MiB, 실제 풀 57.72 MiB. 입력·출력 레이어, 시간 임베딩, 연산 중간값 등을 합친 **실측 피크 83.56 MiB** |
 | 다른 방식의 메모리 제한 | 실제 가중치 배치를 조절해 같은 추론 피크를 목표로 삼았습니다. 아래 일곱 설정이 83.52~83.56 MiB에 들어왔습니다. |
 
-![같은 시드의 실제 입력 노이즈와 1·10·25스텝 중간 결과 및 50스텝 최종 출력. 가독성을 위해 픽셀을 확대했습니다.](benchmarks/results/ddpm/matched/input-to-output.png)
+![LayerRelay 블록 유지 방식에서 직접 수집한 입력 노이즈와 1·10·25·50스텝의 이미지](benchmarks/results/ddpm/matched/gallery-layerrelay.png)
+
+<details>
+<summary>같은 입력으로 실행한 다른 10개 설정의 디노이징 과정 보기</summary>
+
+![설정별로 직접 수집한 결과. 각 행은 하나의 설정이고 열은 입력, 1, 10, 25, 50스텝 순서입니다.](benchmarks/results/ddpm/matched/gallery-other-methods.png)
+
+각 행은 같은 체크포인트와 시드로 독립 실행했습니다. 32×32 원본을 확대해 표시했습니다. [스텝별 RGB 해시와 전체 상주 대비 오차](benchmarks/results/ddpm/matched/gallery-verification.json)
+
+</details>
 
 | 방식 | 1장 추론, 초 (범위) | 시작 할당 MiB | 1장 누적 할당 GiB | 피크 할당 MiB | 피크 예약 MiB |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -208,10 +217,43 @@ python -m benchmarks.verify_vision dinov2 models/dinov2-large
 ### 실험 결과를 어디까지 신뢰할 수 있나요?
 
 - **재측정에서 확인한 편차.** 누적 할당량을 수집하려고 11개 설정을 각각 새 프로세스에서 3장씩 다시 실행했습니다. 시작·누적 할당은 이 추가 실행의 워밍업 후 2장 중앙값입니다. 이때 LayerRelay 블록 유지는 1.74초, Diffusers 선행 전송은 1.78초로 본 측정(2.04초, 1.88초)과 순서가 바뀌었습니다. 이 두 방식 사이에 일관된 속도 우위가 있다고 판단하기에는 근거가 부족합니다. 누적량은 GPU 할당기를 거친 바이트를 세므로 CPU→GPU 전송량과도 구분됩니다. [본 측정 원자료](benchmarks/results/ddpm/matched/matched-results.json) · [추가 측정 원자료](benchmarks/results/ddpm/matched/allocation-ledger.json)
-- **출력 일치.** 전체 상주와 메모리를 맞춘 일곱 설정을 같은 노이즈로 실행해 50개 중간 텐서를 비교했습니다. 모든 스텝의 최대 절대 오차가 0이었고 마지막 RGB 이미지도 일치했습니다. 이는 이 입력에서 원본 계산을 보존했다는 검증입니다. 한 시드로 생성 품질의 분포나 FID를 평가할 수는 없습니다.
+- **출력 일치.** 전체 상주와 메모리를 맞춘 일곱 설정을 같은 노이즈로 실행해 50개 중간 텐서를 비교했습니다. 갤러리 재실행에서는 전체 11개 설정의 최종 RGB 이미지가 일치했습니다. MMGP 두 설정은 10스텝에서 RGB 채널값 3,072개 중 하나가 달랐습니다. 50개 텐서 전체에서 최대 절대 오차는 MMGP 약 6.04×10⁻⁶, TensorRT 약 2.86×10⁻⁶이었고 나머지 설정은 0이었습니다. 이는 이 입력에서 원본 계산을 보존했다는 검증입니다. 한 시드로 생성 품질의 분포나 FID를 평가할 수는 없습니다.
 - **시간과 메모리.** 207개 배치 후보를 짧은 생성으로 탐색한 뒤 선택한 설정을 실제 50스텝에서 재검증했습니다. 주 비교는 설정별 새 프로세스 3개, 매 프로세스 첫 장 제외, 반복 10장의 중앙값입니다. 범위에는 느린 회차도 포함합니다. 디스크 방식의 OS 파일 캐시는 유지했습니다. 장비 한 대에서 얻은 결과이고 반복값은 프로세스 안에서 캐시를 공유하므로, 작은 속도 차이를 다른 GPU나 대형 모델까지 일반화하기는 어렵습니다.
 - **논문과 대조.** Ho 등의 DDPM 논문과 동일하게 CIFAR-10 무조건부 생성, 가우시안 노이즈, 학습 시간축 1,000과 선형 β 스케줄(0.0001→0.02)을 사용했습니다. 원 논문의 샘플링은 1,000스텝입니다. 여기서는 여러 방식을 빨리 비교하려고 50스텝으로 줄였습니다. 공개 체크포인트의 가중치 파일과 모델·스케줄러 설정 파일은 고정 버전 원본과 해시가 모두 일치했습니다. [DDPM 논문 §4](https://arxiv.org/pdf/2006.11239) · [검증한 체크포인트](https://huggingface.co/google/ddpm-cifar10-32/tree/267b167dc01f0e4e61923ea244e8b988f84deb80)
 - **외부 구현과 대조.** Diffusers의 블록별 선행 전송, Accelerate의 CPU·디스크 훅, MMGP의 예산·비동기 복사, TensorRT의 가중치 스트리밍은 공식 기능을 호출했습니다. 피크를 맞추기 위한 부분 상주 배치와 U-Net 어댑터는 이 프로젝트의 실험 설정입니다. 외부 논문의 성능 수치나 SOTA 순위를 재현했다는 결론은 이 실험 범위를 벗어납니다. [구현별 대조와 재현 방법](benchmarks/results/ddpm/matched/README.md)
+
+## 4 GB급 이미지 생성 모델에서도 같은 그림이 나올까요?
+
+Stable Diffusion 1.5로 눈 쌓인 숲의 붉은여우를 생성했습니다. FP32 가중치 파일은 합계 **4.27 GB**이며, 매 스텝 반복 호출되는 U-Net이 **3.44 GB**를 차지합니다(GB는 10억 바이트). 세 방식 모두 같은 체크포인트와 VAE를 사용했습니다. 텍스트 인코더는 CPU에서, VAE 디코더는 GPU에서 실행하고 U-Net의 가중치 배치 방식만 바꿨습니다. [체크포인트 고정 버전](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/tree/451f4fe16113bff5a5d2269ed5ad43b0592e9a14)
+
+**입력 프롬프트** · “A photograph of a red fox standing in fresh snow in a pine forest, soft morning light, detailed wildlife photography”
+
+![LayerRelay로 생성한 여우. 왼쪽부터 입력 잠재 노이즈와 DDIM 1·10·25·50스텝을 같은 VAE로 디코딩한 결과](benchmarks/results/sd15/gallery-layerrelay.png)
+
+[LayerRelay 최종 이미지 원본 · 384×384](benchmarks/results/sd15/output.png)
+
+<details>
+<summary>전체 GPU 상주와 Diffusers 선행 전송의 같은 스텝 보기</summary>
+
+![전체 GPU 상주와 Diffusers 선행 전송으로 각각 생성한 이미지. 입력과 1·10·25·50스텝 순서](benchmarks/results/sd15/gallery-others.png)
+
+</details>
+
+RTX 2070 SUPER에서 배치 1, 시드 42, FP32, 384×384, DDIM 50스텝, 가이던스 7.5로 측정했습니다. 방식마다 새 프로세스 하나에서 같은 입력으로 3장을 생성했습니다. 첫 장 시간은 모델 준비 후부터 측정하며 토큰화·텍스트 인코딩, 매 스텝 검증용 CPU 복사, 최종 VAE 디코딩과 RGB 변환까지 포함합니다. 다운로드·체크포인트 로딩·샤드 준비와 중간 이미지 시각화는 측정 구간 밖입니다.
+
+| U-Net 가중치 배치 | 첫 장 (초) | 반복 2장 중앙값 (범위, 초) | 반복 1장 누적 할당 (GiB) | 피크 할당 (MiB) | 피크 예약 (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 전체 GPU 상주 | 10.28 | 8.33 (8.32–8.34) | 417.40 | 4,062.65 | 4,410 |
+| Diffusers · 블록별 선행 전송 | 21.76 | 20.52 (20.46–20.57) | 576.03 | 2,659.19 | 3,168 |
+| LayerRelay · 블록 유지 | 33.25 | 29.64 (29.58–29.70) | 419.29 | 2,748.29 | 3,072 |
+
+LayerRelay의 중간 가중치 풀은 상한 2,048 MiB 중 1,978.14 MiB를 확보했습니다. 전체 상주보다 피크 할당은 **32% 감소**했고 반복 생성에는 **3.56배**의 시간이 걸렸습니다. Diffusers 선행 전송은 LayerRelay보다 한 장당 **9.12초** 빨랐고 피크 할당도 **89.10 MiB** 낮았습니다. 이 실험에서는 Diffusers가 호스트 RAM에서, LayerRelay가 로컬 샤드에서 가중치를 공급했습니다. OS 파일 캐시는 유지했고 두 방식의 피크는 별도로 맞추지 않았습니다.
+
+세 방식 모두 입력 노이즈와 50개 스텝의 잠재 텐서가 전체 상주와 정확히 일치했습니다(마지막 실행 기준 최대 절대 오차 0). 세 방식에서 생성한 9장의 최종 RGB 해시도 같았습니다. 시간은 GPU 한 대에서 프롬프트와 시드 하나로 관측한 값입니다.
+
+![같은 여우 이미지 한 장의 반복 생성 시간과 방식별 피크 할당량](benchmarks/results/sd15/performance.png)
+
+원자료에는 각 실행의 시간·메모리·최종 RGB 해시와 전체 상주 대비 오차를 담았습니다. 같은 환경에서 저장소 루트의 `python -m benchmarks.compare_sd15 --download`로 고정 버전 FP32 파일을 받아 재현할 수 있습니다. [실험 코드](benchmarks/compare_sd15.py) · [측정값과 출력 검증](benchmarks/results/sd15/results.json)
 
 ## 풀 크기 결정
 
@@ -257,7 +299,7 @@ $$
 
 $$
 S(G)=\sum_{i\in G} b_i r_i,\qquad
-G^\star\in\operatorname*{arg\,max}_{G\in\mathcal P} S(G).
+S(G^\star)=\max_{G\in\mathcal P} S(G),\quad G^\star\in\mathcal P .
 $$
 
 점수가 같으면 실행 순서상 첫 묶음을 선택합니다. $K(C)$는 캐시가 비어 있는 첫 패스의 전송 묶음 수이고, $S(G)$는 이후 호출의 우선순위 점수입니다. 실제 스텝 시간은 파일 읽기, 호스트→GPU 복사, 연산의 중첩 정도에도 의존합니다. [스케줄러 구현](layerrelay/scheduler.py)
