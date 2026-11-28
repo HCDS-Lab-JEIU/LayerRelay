@@ -54,8 +54,8 @@ class FinalImage(nn.Sequential):
         return super().forward(x)
 
 
-def ddpm(folder, directory):
-    from diffusers import DDPMScheduler, UNet2DModel
+def load_ddpm(folder):
+    from diffusers import UNet2DModel
     from safetensors.torch import load_file
 
     model = UNet2DModel.from_config(UNet2DModel.load_config(folder))
@@ -65,35 +65,43 @@ def ddpm(folder, directory):
     model.load_state_dict({".".join(names.get(s, s) for s in k.split(".")): v
                            for k, v in state.items()})
     del state
-    model.eval().cuda()
+    return model.eval()
 
-    def generate(predict):
-        scheduler = DDPMScheduler.from_pretrained(folder, local_files_only=True)
-        scheduler.set_timesteps(50)
-        rng = torch.Generator(device="cuda").manual_seed(42)
-        x = torch.randn((1, 3, 32, 32), device="cuda", generator=rng)
-        trajectory = []
-        for t in scheduler.timesteps:
-            noise = predict(x, t.to("cuda"))
-            x = scheduler.step(noise, t, x, generator=rng).prev_sample
-            trajectory.append(x.cpu())
-        return torch.stack(trajectory)
 
-    reference = generate(lambda x, t: model(x, t).sample)
-    model.cpu()
+def generate_ddpm(predict, scheduler, steps=50, seed=42):
+    scheduler.set_timesteps(steps)
+    rng = torch.Generator(device="cuda").manual_seed(seed)
+    x = torch.randn((1, 3, 32, 32), device="cuda", generator=rng)
+    trajectory = []
+    for t in scheduler.timesteps:
+        noise = predict(x, t.to("cuda"))
+        x = scheduler.step(noise, t, x, generator=rng).prev_sample
+        trajectory.append(x.cpu())
+    return torch.stack(trajectory)
+
+
+def stream_ddpm(model, directory, pool_mib):
     blocks = [Stage(b, "down") for b in model.down_blocks]
     blocks.append(Stage(model.mid_block, "mid"))
     blocks.extend(Stage(b, "up") for b in model.up_blocks)
     head = FinalImage(model.conv_norm_out, model.conv_act, model.conv_out)
-    runner = stream_blocks(Stem(model.conv_in), head, blocks, directory, 64)
+    runner = stream_blocks(Stem(model.conv_in), head, blocks, directory, pool_mib)
     model.time_embedding.cuda()
 
     def predict(x, t):
         emb = model.time_embedding(model.time_proj(t.expand(x.shape[0])))
         return runner(x, temb=emb)
 
-    actual = generate(predict)
-    return runner, actual, reference
+    return runner, predict
+
+
+def ddpm(folder, directory):
+    from diffusers import DDPMScheduler
+    model = load_ddpm(folder).cuda()
+    scheduler = DDPMScheduler.from_pretrained(folder, local_files_only=True)
+    reference = generate_ddpm(lambda x, t: model(x, t).sample, scheduler)
+    runner, predict = stream_ddpm(model.cpu(), directory, 64)
+    return runner, generate_ddpm(predict, scheduler), reference
 
 
 def dinov2(folder, directory):

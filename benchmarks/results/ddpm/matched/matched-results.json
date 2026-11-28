@@ -1,0 +1,2910 @@
+{
+  "target_peak_mib": 83.55908203125,
+  "sweeps": {
+    "accelerate-cpu": [
+      {
+        "settings": {
+          "resident_mib": 0
+        },
+        "peak_mib": 28.77880859375
+      },
+      {
+        "settings": {
+          "resident_mib": 8
+        },
+        "peak_mib": 36.744140625
+      },
+      {
+        "settings": {
+          "resident_mib": 16
+        },
+        "peak_mib": 44.75
+      },
+      {
+        "settings": {
+          "resident_mib": 24
+        },
+        "peak_mib": 53.6298828125
+      },
+      {
+        "settings": {
+          "resident_mib": 32
+        },
+        "peak_mib": 61.6357421875
+      },
+      {
+        "settings": {
+          "resident_mib": 40
+        },
+        "peak_mib": 69.640625
+      },
+      {
+        "settings": {
+          "resident_mib": 48
+        },
+        "peak_mib": 77.6416015625
+      },
+      {
+        "settings": {
+          "resident_mib": 56
+        },
+        "peak_mib": 86.271484375
+      },
+      {
+        "settings": {
+          "resident_mib": 64
+        },
+        "peak_mib": 93.650390625
+      },
+      {
+        "settings": {
+          "resident_mib": 72
+        },
+        "peak_mib": 101.6416015625
+      },
+      {
+        "settings": {
+          "resident_mib": 49
+        },
+        "peak_mib": 78.6435546875
+      },
+      {
+        "settings": {
+          "resident_mib": 50
+        },
+        "peak_mib": 79.6455078125
+      },
+      {
+        "settings": {
+          "resident_mib": 51
+        },
+        "peak_mib": 80.64453125
+      },
+      {
+        "settings": {
+          "resident_mib": 52
+        },
+        "peak_mib": 81.646484375
+      },
+      {
+        "settings": {
+          "resident_mib": 53
+        },
+        "peak_mib": 82.6435546875
+      },
+      {
+        "settings": {
+          "resident_mib": 54
+        },
+        "peak_mib": 83.6455078125
+      },
+      {
+        "settings": {
+          "resident_mib": 55
+        },
+        "peak_mib": 84.6474609375
+      },
+      {
+        "settings": {
+          "resident_mib": 57
+        },
+        "peak_mib": 87.2734375
+      },
+      {
+        "settings": {
+          "resident_mib": 58
+        },
+        "peak_mib": 88.275390625
+      },
+      {
+        "settings": {
+          "resident_mib": 59
+        },
+        "peak_mib": 88.6484375
+      },
+      {
+        "settings": {
+          "resident_mib": 60
+        },
+        "peak_mib": 89.650390625
+      },
+      {
+        "settings": {
+          "resident_mib": 61
+        },
+        "peak_mib": 91.2734375
+      },
+      {
+        "settings": {
+          "resident_mib": 62
+        },
+        "peak_mib": 92.275390625
+      },
+      {
+        "settings": {
+          "resident_mib": 63
+        },
+        "peak_mib": 92.6484375
+      },
+      {
+        "settings": {
+          "resident_mib": 53.125
+        },
+        "peak_mib": 82.76904296875
+      },
+      {
+        "settings": {
+          "resident_mib": 53.25
+        },
+        "peak_mib": 82.89453125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.375
+        },
+        "peak_mib": 83.02001953125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.5
+        },
+        "peak_mib": 83.14453125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.625
+        },
+        "peak_mib": 83.27001953125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.75
+        },
+        "peak_mib": 83.3955078125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.875
+        },
+        "peak_mib": 83.52099609375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.125
+        },
+        "peak_mib": 83.77099609375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.25
+        },
+        "peak_mib": 83.896484375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.375
+        },
+        "peak_mib": 84.02197265625
+      },
+      {
+        "settings": {
+          "resident_mib": 54.5
+        },
+        "peak_mib": 84.146484375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.625
+        },
+        "peak_mib": 84.27197265625
+      },
+      {
+        "settings": {
+          "resident_mib": 54.75
+        },
+        "peak_mib": 84.3974609375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.875
+        },
+        "peak_mib": 84.52294921875
+      }
+    ],
+    "accelerate-disk": [
+      {
+        "settings": {
+          "resident_mib": 0
+        },
+        "peak_mib": 28.77880859375
+      },
+      {
+        "settings": {
+          "resident_mib": 52.875
+        },
+        "peak_mib": 82.51904296875
+      },
+      {
+        "settings": {
+          "resident_mib": 53.75
+        },
+        "peak_mib": 83.3955078125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.875
+        },
+        "peak_mib": 83.52099609375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.0
+        },
+        "peak_mib": 83.6455078125
+      },
+      {
+        "settings": {
+          "resident_mib": 54.875
+        },
+        "peak_mib": 84.52294921875
+      }
+    ],
+    "diffusers-block": [
+      {
+        "settings": {
+          "group": 1,
+          "block_modules": []
+        },
+        "peak_mib": 65.37646484375
+      },
+      {
+        "settings": {
+          "group": 1,
+          "block_modules": [
+            "mid_block"
+          ]
+        },
+        "peak_mib": 53.48193359375
+      },
+      {
+        "settings": {
+          "group": 2,
+          "block_modules": []
+        },
+        "peak_mib": 88.07666015625
+      },
+      {
+        "settings": {
+          "group": 2,
+          "block_modules": [
+            "mid_block"
+          ]
+        },
+        "peak_mib": 76.30810546875
+      },
+      {
+        "settings": {
+          "resident_mib": 0
+        },
+        "peak_mib": 65.37646484375
+      },
+      {
+        "settings": {
+          "resident_mib": 8
+        },
+        "peak_mib": 36.744140625
+      },
+      {
+        "settings": {
+          "resident_mib": 16
+        },
+        "peak_mib": 44.75
+      },
+      {
+        "settings": {
+          "resident_mib": 24
+        },
+        "peak_mib": 53.6298828125
+      },
+      {
+        "settings": {
+          "resident_mib": 32
+        },
+        "peak_mib": 61.6357421875
+      },
+      {
+        "settings": {
+          "resident_mib": 40
+        },
+        "peak_mib": 69.640625
+      },
+      {
+        "settings": {
+          "resident_mib": 48
+        },
+        "peak_mib": 77.6416015625
+      },
+      {
+        "settings": {
+          "resident_mib": 56
+        },
+        "peak_mib": 86.271484375
+      },
+      {
+        "settings": {
+          "resident_mib": 64
+        },
+        "peak_mib": 93.650390625
+      },
+      {
+        "settings": {
+          "resident_mib": 72
+        },
+        "peak_mib": 101.6416015625
+      },
+      {
+        "settings": {
+          "resident_mib": 49
+        },
+        "peak_mib": 78.6435546875
+      },
+      {
+        "settings": {
+          "resident_mib": 50
+        },
+        "peak_mib": 79.6455078125
+      },
+      {
+        "settings": {
+          "resident_mib": 51
+        },
+        "peak_mib": 80.64453125
+      },
+      {
+        "settings": {
+          "resident_mib": 52
+        },
+        "peak_mib": 81.646484375
+      },
+      {
+        "settings": {
+          "resident_mib": 53
+        },
+        "peak_mib": 82.6435546875
+      },
+      {
+        "settings": {
+          "resident_mib": 54
+        },
+        "peak_mib": 83.6455078125
+      },
+      {
+        "settings": {
+          "resident_mib": 55
+        },
+        "peak_mib": 84.6474609375
+      },
+      {
+        "settings": {
+          "resident_mib": 57
+        },
+        "peak_mib": 87.2734375
+      },
+      {
+        "settings": {
+          "resident_mib": 58
+        },
+        "peak_mib": 88.275390625
+      },
+      {
+        "settings": {
+          "resident_mib": 59
+        },
+        "peak_mib": 88.6484375
+      },
+      {
+        "settings": {
+          "resident_mib": 60
+        },
+        "peak_mib": 89.650390625
+      },
+      {
+        "settings": {
+          "resident_mib": 61
+        },
+        "peak_mib": 91.2734375
+      },
+      {
+        "settings": {
+          "resident_mib": 62
+        },
+        "peak_mib": 92.275390625
+      },
+      {
+        "settings": {
+          "resident_mib": 63
+        },
+        "peak_mib": 92.6484375
+      },
+      {
+        "settings": {
+          "resident_mib": 53.125
+        },
+        "peak_mib": 82.76904296875
+      },
+      {
+        "settings": {
+          "resident_mib": 53.25
+        },
+        "peak_mib": 82.89453125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.375
+        },
+        "peak_mib": 83.02001953125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.5
+        },
+        "peak_mib": 83.14453125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.625
+        },
+        "peak_mib": 83.27001953125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.75
+        },
+        "peak_mib": 83.3955078125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.875
+        },
+        "peak_mib": 83.52099609375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.125
+        },
+        "peak_mib": 83.77099609375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.25
+        },
+        "peak_mib": 83.896484375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.375
+        },
+        "peak_mib": 84.02197265625
+      },
+      {
+        "settings": {
+          "resident_mib": 54.5
+        },
+        "peak_mib": 84.146484375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.625
+        },
+        "peak_mib": 84.27197265625
+      },
+      {
+        "settings": {
+          "resident_mib": 54.75
+        },
+        "peak_mib": 84.3974609375
+      },
+      {
+        "settings": {
+          "resident_mib": 54.875
+        },
+        "peak_mib": 84.52294921875
+      }
+    ],
+    "diffusers-prefetch": [
+      {
+        "settings": {
+          "group": 1,
+          "block_modules": []
+        },
+        "peak_mib": 89.96923828125
+      },
+      {
+        "settings": {
+          "group": 1,
+          "block_modules": [
+            "mid_block"
+          ]
+        },
+        "peak_mib": 78.32470703125
+      },
+      {
+        "settings": {
+          "resident_mib": 0
+        },
+        "peak_mib": 89.96923828125
+      },
+      {
+        "settings": {
+          "resident_mib": 8
+        },
+        "peak_mib": 37.2451171875
+      },
+      {
+        "settings": {
+          "resident_mib": 16
+        },
+        "peak_mib": 45.2509765625
+      },
+      {
+        "settings": {
+          "resident_mib": 24
+        },
+        "peak_mib": 53.255859375
+      },
+      {
+        "settings": {
+          "resident_mib": 32
+        },
+        "peak_mib": 62.13671875
+      },
+      {
+        "settings": {
+          "resident_mib": 40
+        },
+        "peak_mib": 70.57958984375
+      },
+      {
+        "settings": {
+          "resident_mib": 48
+        },
+        "peak_mib": 78.5791015625
+      },
+      {
+        "settings": {
+          "resident_mib": 56
+        },
+        "peak_mib": 86.1474609375
+      },
+      {
+        "settings": {
+          "resident_mib": 64
+        },
+        "peak_mib": 94.9638671875
+      },
+      {
+        "settings": {
+          "resident_mib": 72
+        },
+        "peak_mib": 102.955078125
+      },
+      {
+        "settings": {
+          "resident_mib": 49
+        },
+        "peak_mib": 79.5810546875
+      },
+      {
+        "settings": {
+          "resident_mib": 50
+        },
+        "peak_mib": 80.5830078125
+      },
+      {
+        "settings": {
+          "resident_mib": 51
+        },
+        "peak_mib": 81.1455078125
+      },
+      {
+        "settings": {
+          "resident_mib": 52
+        },
+        "peak_mib": 82.1474609375
+      },
+      {
+        "settings": {
+          "resident_mib": 53
+        },
+        "peak_mib": 83.14453125
+      },
+      {
+        "settings": {
+          "resident_mib": 54
+        },
+        "peak_mib": 84.146484375
+      },
+      {
+        "settings": {
+          "resident_mib": 55
+        },
+        "peak_mib": 85.9609375
+      },
+      {
+        "settings": {
+          "resident_mib": 57
+        },
+        "peak_mib": 87.1494140625
+      },
+      {
+        "settings": {
+          "resident_mib": 58
+        },
+        "peak_mib": 88.9638671875
+      },
+      {
+        "settings": {
+          "resident_mib": 59
+        },
+        "peak_mib": 89.58740234375
+      },
+      {
+        "settings": {
+          "resident_mib": 60
+        },
+        "peak_mib": 90.9638671875
+      },
+      {
+        "settings": {
+          "resident_mib": 61
+        },
+        "peak_mib": 91.7744140625
+      },
+      {
+        "settings": {
+          "resident_mib": 62
+        },
+        "peak_mib": 93.5888671875
+      },
+      {
+        "settings": {
+          "resident_mib": 63
+        },
+        "peak_mib": 93.1494140625
+      },
+      {
+        "settings": {
+          "resident_mib": 52.125
+        },
+        "peak_mib": 82.27294921875
+      },
+      {
+        "settings": {
+          "resident_mib": 52.25
+        },
+        "peak_mib": 82.3974609375
+      },
+      {
+        "settings": {
+          "resident_mib": 52.375
+        },
+        "peak_mib": 82.52294921875
+      },
+      {
+        "settings": {
+          "resident_mib": 52.5
+        },
+        "peak_mib": 82.6435546875
+      },
+      {
+        "settings": {
+          "resident_mib": 52.625
+        },
+        "peak_mib": 82.76904296875
+      },
+      {
+        "settings": {
+          "resident_mib": 52.75
+        },
+        "peak_mib": 83.51953125
+      },
+      {
+        "settings": {
+          "resident_mib": 52.875
+        },
+        "peak_mib": 83.02001953125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.125
+        },
+        "peak_mib": 83.27001953125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.25
+        },
+        "peak_mib": 83.3955078125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.375
+        },
+        "peak_mib": 83.52099609375
+      },
+      {
+        "settings": {
+          "resident_mib": 53.5
+        },
+        "peak_mib": 83.6455078125
+      },
+      {
+        "settings": {
+          "resident_mib": 53.625
+        },
+        "peak_mib": 83.77099609375
+      },
+      {
+        "settings": {
+          "resident_mib": 53.75
+        },
+        "peak_mib": 83.896484375
+      },
+      {
+        "settings": {
+          "resident_mib": 53.875
+        },
+        "peak_mib": 84.02197265625
+      }
+    ],
+    "mmgp-mixed": [
+      {
+        "settings": {
+          "resident_mib": 0
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "resident_mib": 8
+        },
+        "peak_mib": 44.13037109375
+      },
+      {
+        "settings": {
+          "resident_mib": 16
+        },
+        "peak_mib": 69.94921875
+      },
+      {
+        "settings": {
+          "resident_mib": 24
+        },
+        "peak_mib": 71.1416015625
+      },
+      {
+        "settings": {
+          "resident_mib": 32
+        },
+        "peak_mib": 73.3349609375
+      },
+      {
+        "settings": {
+          "resident_mib": 40
+        },
+        "peak_mib": 83.5263671875
+      },
+      {
+        "settings": {
+          "resident_mib": 48
+        },
+        "peak_mib": 91.90283203125
+      },
+      {
+        "settings": {
+          "resident_mib": 56
+        },
+        "peak_mib": 102.2197265625
+      },
+      {
+        "settings": {
+          "resident_mib": 64
+        },
+        "peak_mib": 110.09912109375
+      },
+      {
+        "settings": {
+          "resident_mib": 72
+        },
+        "peak_mib": 113.603515625
+      },
+      {
+        "settings": {
+          "resident_mib": 33
+        },
+        "peak_mib": 72.5830078125
+      },
+      {
+        "settings": {
+          "resident_mib": 34
+        },
+        "peak_mib": 81.2724609375
+      },
+      {
+        "settings": {
+          "resident_mib": 35
+        },
+        "peak_mib": 83.8369140625
+      },
+      {
+        "settings": {
+          "resident_mib": 36
+        },
+        "peak_mib": 82.5859375
+      },
+      {
+        "settings": {
+          "resident_mib": 37
+        },
+        "peak_mib": 84.525390625
+      },
+      {
+        "settings": {
+          "resident_mib": 38
+        },
+        "peak_mib": 83.7734375
+      },
+      {
+        "settings": {
+          "resident_mib": 39
+        },
+        "peak_mib": 90.087890625
+      },
+      {
+        "settings": {
+          "resident_mib": 41
+        },
+        "peak_mib": 88.02587890625
+      },
+      {
+        "settings": {
+          "resident_mib": 42
+        },
+        "peak_mib": 93.71533203125
+      },
+      {
+        "settings": {
+          "resident_mib": 43
+        },
+        "peak_mib": 86.65087890625
+      },
+      {
+        "settings": {
+          "resident_mib": 44
+        },
+        "peak_mib": 91.90283203125
+      },
+      {
+        "settings": {
+          "resident_mib": 45
+        },
+        "peak_mib": 92.02587890625
+      },
+      {
+        "settings": {
+          "resident_mib": 46
+        },
+        "peak_mib": 99.96533203125
+      },
+      {
+        "settings": {
+          "resident_mib": 47
+        },
+        "peak_mib": 94.966796875
+      },
+      {
+        "settings": {
+          "resident_mib": 39.125
+        },
+        "peak_mib": 90.21337890625
+      },
+      {
+        "settings": {
+          "resident_mib": 39.25
+        },
+        "peak_mib": 88.52587890625
+      },
+      {
+        "settings": {
+          "resident_mib": 39.375
+        },
+        "peak_mib": 88.7138671875
+      },
+      {
+        "settings": {
+          "resident_mib": 39.5
+        },
+        "peak_mib": 87.15087890625
+      },
+      {
+        "settings": {
+          "resident_mib": 39.625
+        },
+        "peak_mib": 92.1513671875
+      },
+      {
+        "settings": {
+          "resident_mib": 39.75
+        },
+        "peak_mib": 89.5263671875
+      },
+      {
+        "settings": {
+          "resident_mib": 39.875
+        },
+        "peak_mib": 86.96533203125
+      },
+      {
+        "settings": {
+          "resident_mib": 40.125
+        },
+        "peak_mib": 92.15283203125
+      },
+      {
+        "settings": {
+          "resident_mib": 40.25
+        },
+        "peak_mib": 89.0869140625
+      },
+      {
+        "settings": {
+          "resident_mib": 40.375
+        },
+        "peak_mib": 84.39990234375
+      },
+      {
+        "settings": {
+          "resident_mib": 40.5
+        },
+        "peak_mib": 86.900390625
+      },
+      {
+        "settings": {
+          "resident_mib": 40.625
+        },
+        "peak_mib": 87.02587890625
+      },
+      {
+        "settings": {
+          "resident_mib": 40.75
+        },
+        "peak_mib": 89.587890625
+      },
+      {
+        "settings": {
+          "resident_mib": 40.875
+        },
+        "peak_mib": 89.71337890625
+      }
+    ],
+    "mmgp": [
+      {
+        "settings": {
+          "budget_mib": 32
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 48
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 64
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 80
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 96
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 100
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 101
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 102
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 103
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 104
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 105
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 106
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 107
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 108
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 109
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 110
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 111
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 112
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 113
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 114
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 115
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 116
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 117
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 118
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 119
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 120
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 121
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 122
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 123
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 124
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 125
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 126
+        },
+        "peak_mib": 76.82080078125
+      },
+      {
+        "settings": {
+          "budget_mib": 127
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 128
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 129
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 130
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 131
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 132
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 133
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 134
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 135
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 136
+        },
+        "peak_mib": 77.69580078125
+      },
+      {
+        "settings": {
+          "budget_mib": 137
+        },
+        "peak_mib": 164.4521484375
+      }
+    ]
+  },
+  "results": {
+    "accelerate-cpu": {
+      "peak_mib": 83.52099609375,
+      "median_ms_per_step": 74.45902899999055,
+      "warm_range_ms": [
+        72.90190200001234,
+        75.90900799987139
+      ],
+      "mean_forward_h2d_mib": 82.49462890625,
+      "trials": [
+        {
+          "method": "accelerate-cpu",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.500391599998693,
+          "calls": [
+            {
+              "seconds": 4.125081999998656,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1833.30078125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.6569828999927267,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1836.67578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.645095100000617,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1819.48828125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1795.05078125,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 73.02077999993344,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        },
+        {
+          "method": "accelerate-cpu",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.990938399991137,
+          "calls": [
+            {
+              "seconds": 4.343388900000718,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2202.62890625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.7488406999909785,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2181.62890625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.7430749999912223,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2150.75390625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1810.56640625,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 74.91915699982201,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        },
+        {
+          "method": "accelerate-cpu",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.3621914999966975,
+          "calls": [
+            {
+              "seconds": 4.1684301999921445,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1916.578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.7049979000003077,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1914.578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.715506100008497,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1916.578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.7954503999935696,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1954.140625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.719283300000825,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1953.828125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.72661959999823,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1951.140625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.769190199993318,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1939.390625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1747.953125,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 74.45902899999055,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        }
+      ]
+    },
+    "accelerate-disk": {
+      "peak_mib": 83.52099609375,
+      "median_ms_per_step": 147.95757899992168,
+      "warm_range_ms": [
+        137.9855919998954,
+        178.12033199996222
+      ],
+      "mean_forward_h2d_mib": 82.49462890625,
+      "trials": [
+        {
+          "method": "accelerate-disk",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 8.390289699993446,
+          "calls": [
+            {
+              "seconds": 8.11429379999754,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1999.42578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 6.89927959999477,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1960.17578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.717384099989431,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2012.42578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1714.42578125,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 146.166636999842,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        },
+        {
+          "method": "accelerate-disk",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 26.55819719999272,
+          "calls": [
+            {
+              "seconds": 8.033555499991053,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1942.06640625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.260307200005627,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1938.44140625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.573587699997006,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1937.81640625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1824.50390625,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 148.33894900002633,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        },
+        {
+          "method": "accelerate-disk",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 8.691764699993655,
+          "calls": [
+            {
+              "seconds": 8.628528000001097,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1930.2734375,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.354139600007329,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1928.7109375,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 8.906016599998111,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1984.7734375,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.360714599999483,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1940.5234375,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.40625,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2047.328125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.531766300002346,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2064.015625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.389507899992168,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1944.265625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1872.328125,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 147.95757899992168,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        }
+      ]
+    },
+    "diffusers-block": {
+      "peak_mib": 83.52099609375,
+      "median_ms_per_step": 63.12648099992657,
+      "warm_range_ms": [
+        61.705156000098214,
+        76.2492740000016
+      ],
+      "mean_forward_h2d_mib": 82.49462890625,
+      "trials": [
+        {
+          "method": "diffusers-block",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.727231700002449,
+          "calls": [
+            {
+              "seconds": 4.130679099995177,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2022.73828125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.4833374000008916,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1999.62109375,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.8124637000000803,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1975.99609375,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1735.30078125,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 72.95801100000972,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        },
+        {
+          "method": "diffusers-block",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.403030300003593,
+          "calls": [
+            {
+              "seconds": 3.6734399999986636,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1934.00390625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.1329211000120267,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1930.69140625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.0917381000035675,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1952.25390625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1760.75390625,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 62.24659200015594,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        },
+        {
+          "method": "diffusers-block",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.536636999997427,
+          "calls": [
+            {
+              "seconds": 3.7046616000006907,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1966.28515625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.1512167999899248,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1968.16015625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.0852578000049107,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2020.47265625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.1851132000010693,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2044.84765625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.216492700012168,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2059.72265625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.133605199996964,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2014.03515625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 3.1614313000027323,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2016.78515625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1971.84765625,
+          "warm_forward_h2d_bytes": 86501888,
+          "median_warm_ms_per_step": 63.12648099992657,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.875
+          }
+        }
+      ]
+    },
+    "diffusers-prefetch-native": {
+      "peak_mib": 78.32470703125,
+      "median_ms_per_step": 36.343485999968834,
+      "warm_range_ms": [
+        34.85119400022086,
+        37.98363399982918
+      ],
+      "mean_forward_h2d_mib": 136.3613395690918,
+      "trials": [
+        {
+          "method": "diffusers-prefetch",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.56308180000633,
+          "calls": [
+            {
+              "seconds": 2.309619100007694,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2087.5625,
+              "allocated_mib": 78.32470703125,
+              "reserved_mib": 112.0
+            },
+            {
+              "seconds": 1.8431871000066167,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2084.5625,
+              "allocated_mib": 78.32470703125,
+              "reserved_mib": 112.0
+            },
+            {
+              "seconds": 1.899181699991459,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1976.625,
+              "allocated_mib": 78.32470703125,
+              "reserved_mib": 112.0
+            }
+          ],
+          "baseline_device_mib": 1774.75,
+          "warm_forward_h2d_bytes": 142985228,
+          "median_warm_ms_per_step": 37.42368799998076,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "group": 1,
+            "block_modules": [
+              "mid_block"
+            ]
+          }
+        },
+        {
+          "method": "diffusers-prefetch",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.584855599998264,
+          "calls": [
+            {
+              "seconds": 2.1695751000079326,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2055.0625,
+              "allocated_mib": 78.32470703125,
+              "reserved_mib": 112.0
+            },
+            {
+              "seconds": 1.7911614999902667,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2006.1875,
+              "allocated_mib": 78.32470703125,
+              "reserved_mib": 112.0
+            },
+            {
+              "seconds": 1.7425597000110429,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2006.5,
+              "allocated_mib": 78.32470703125,
+              "reserved_mib": 112.0
+            }
+          ],
+          "baseline_device_mib": 1822.8125,
+          "warm_forward_h2d_bytes": 142985228,
+          "median_warm_ms_per_step": 35.337212000013096,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "group": 1,
+            "block_modules": [
+              "mid_block"
+            ]
+          }
+        }
+      ]
+    },
+    "diffusers-prefetch": {
+      "peak_mib": 83.52099609375,
+      "median_ms_per_step": 37.565153000032296,
+      "warm_range_ms": [
+        34.72672400006559,
+        41.56264599994756
+      ],
+      "mean_forward_h2d_mib": 82.99560546875,
+      "trials": [
+        {
+          "method": "diffusers-prefetch",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.348032399997464,
+          "calls": [
+            {
+              "seconds": 1.9930954000010388,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1824.390625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.7766343999974197,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1824.078125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.7363362000032794,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1821.078125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            }
+          ],
+          "baseline_device_mib": 1626.890625,
+          "warm_forward_h2d_bytes": 87027200,
+          "median_warm_ms_per_step": 35.12970600000699,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.375
+          }
+        },
+        {
+          "method": "diffusers-prefetch",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.473874400006025,
+          "calls": [
+            {
+              "seconds": 2.3080225000012433,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1993.12890625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.7893336999986786,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1993.19140625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.8172426000091946,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1996.87890625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            }
+          ],
+          "baseline_device_mib": 2130.69140625,
+          "warm_forward_h2d_bytes": 87027200,
+          "median_warm_ms_per_step": 36.06576300007873,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.375
+          }
+        },
+        {
+          "method": "diffusers-prefetch",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.618609400000423,
+          "calls": [
+            {
+              "seconds": 2.2259171000041533,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2001.890625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.9854542999964906,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2041.578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.9837568000075407,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2195.578125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.9084997000027215,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2217.203125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 2.0154883000068367,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2217.203125,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 2.078132299997378,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2049.140625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            },
+            {
+              "seconds": 1.8480156000005081,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2016.890625,
+              "allocated_mib": 83.52099609375,
+              "reserved_mib": 120.0
+            }
+          ],
+          "baseline_device_mib": 1803.703125,
+          "warm_forward_h2d_bytes": 87027200,
+          "median_warm_ms_per_step": 39.69211100004031,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 53.375
+          }
+        }
+      ]
+    },
+    "mmgp-mixed": {
+      "peak_mib": 83.5263671875,
+      "median_ms_per_step": 53.815480999910505,
+      "warm_range_ms": [
+        50.946813999908045,
+        56.854697999951895
+      ],
+      "mean_forward_h2d_mib": 169.48046875,
+      "trials": [
+        {
+          "method": "mmgp-mixed",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0",
+            "mmgp": "3.8.2"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 8.090394300001208,
+          "calls": [
+            {
+              "seconds": 2.9591750999970827,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1953.890625,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.763396299997112,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2027.953125,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.6283059999987017,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2072.203125,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            }
+          ],
+          "baseline_device_mib": 1842.765625,
+          "warm_forward_h2d_bytes": 177713152,
+          "median_warm_ms_per_step": 53.917022999958135,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 40
+          }
+        },
+        {
+          "method": "mmgp-mixed",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0",
+            "mmgp": "3.8.2"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 7.647425499992096,
+          "calls": [
+            {
+              "seconds": 3.003203100000974,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1932.703125,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.597752899993793,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1999.390625,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.5473406999954022,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1990.765625,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            }
+          ],
+          "baseline_device_mib": 1789.078125,
+          "warm_forward_h2d_bytes": 177713152,
+          "median_warm_ms_per_step": 51.45093599989195,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 40
+          }
+        },
+        {
+          "method": "mmgp-mixed",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0",
+            "mmgp": "3.8.2"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 7.768264699989231,
+          "calls": [
+            {
+              "seconds": 3.142793699997128,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1999.203125,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.8269175000023097,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2033.890625,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.689852099996642,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2099.328125,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.7870279000053415,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2074.203125,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.6766829999978654,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2005.515625,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.8427348999975948,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2023.828125,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            },
+            {
+              "seconds": 2.6916959999944083,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2057.53515625,
+              "allocated_mib": 83.5263671875,
+              "reserved_mib": 118.0
+            }
+          ],
+          "baseline_device_mib": 1788.453125,
+          "warm_forward_h2d_bytes": 177713152,
+          "median_warm_ms_per_step": 54.7872389999975,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "resident_mib": 40
+          }
+        }
+      ]
+    },
+    "mmgp": {
+      "peak_mib": 77.69580078125,
+      "median_ms_per_step": 65.63683100001072,
+      "warm_range_ms": [
+        62.31962599995313,
+        72.74211800016928
+      ],
+      "mean_forward_h2d_mib": 236.55029296875,
+      "trials": [
+        {
+          "method": "mmgp",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0",
+            "mmgp": "3.8.2"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 7.723765999995521,
+          "calls": [
+            {
+              "seconds": 3.5717294000060065,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1821.203125,
+              "allocated_mib": 77.69580078125,
+              "reserved_mib": 124.0
+            },
+            {
+              "seconds": 3.1488613999972586,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1818.703125,
+              "allocated_mib": 77.69580078125,
+              "reserved_mib": 124.0
+            },
+            {
+              "seconds": 3.1159812999976566,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1814.140625,
+              "allocated_mib": 77.69580078125,
+              "reserved_mib": 124.0
+            }
+          ],
+          "baseline_device_mib": 1672.890625,
+          "warm_forward_h2d_bytes": 248040960,
+          "median_warm_ms_per_step": 62.64842699994915,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "budget_mib": 32
+          }
+        },
+        {
+          "method": "mmgp",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0",
+            "mmgp": "3.8.2"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 7.596807099995203,
+          "calls": [
+            {
+              "seconds": 3.9919055000063963,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2063.81640625,
+              "allocated_mib": 77.69580078125,
+              "reserved_mib": 124.0
+            },
+            {
+              "seconds": 3.414821700003813,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2059.87890625,
+              "allocated_mib": 77.69580078125,
+              "reserved_mib": 124.0
+            },
+            {
+              "seconds": 3.6371059000084642,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2082.25390625,
+              "allocated_mib": 77.69580078125,
+              "reserved_mib": 124.0
+            }
+          ],
+          "baseline_device_mib": 2024.75390625,
+          "warm_forward_h2d_bytes": 248040960,
+          "median_warm_ms_per_step": 70.51927600012277,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": {
+            "budget_mib": 32
+          }
+        }
+      ]
+    },
+    "relay-reload": {
+      "peak_mib": 83.55908203125,
+      "median_ms_per_step": 46.33386099972995,
+      "warm_range_ms": [
+        44.17332200013334,
+        146.71994800009998
+      ],
+      "mean_forward_h2d_mib": 135.07958984375,
+      "trials": [
+        {
+          "method": "relay-reload",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.2515455999964615,
+          "calls": [
+            {
+              "seconds": 7.797824399996898,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1866.328125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.222781100004795,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1808.078125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.4339374999981374,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1936.140625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1665.265625,
+          "warm_forward_h2d_bytes": 141641216,
+          "median_warm_ms_per_step": 46.567186000029324,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "pool_bytes": 60525568,
+          "last_step_weight_bytes": 141641216,
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        },
+        {
+          "method": "relay-reload",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.735227199998917,
+          "calls": [
+            {
+              "seconds": 2.713880800001789,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2099.19140625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 7.335997400004999,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2099.19140625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.274916700000176,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2026.69140625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1859.921875,
+          "warm_forward_h2d_bytes": 141641216,
+          "median_warm_ms_per_step": 96.10914100005175,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "pool_bytes": 60525568,
+          "last_step_weight_bytes": 141641216,
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        },
+        {
+          "method": "relay-reload",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.417361500003608,
+          "calls": [
+            {
+              "seconds": 3.1116934000019683,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2018.22265625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.3365703000017675,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2034.66015625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.303974799986463,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2041.22265625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.2848977999965427,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2048.84765625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.329411299986532,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2049.47265625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.208666100006667,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1987.41015625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.3491288000077475,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1977.84765625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1789.91015625,
+          "warm_forward_h2d_bytes": 141641216,
+          "median_warm_ms_per_step": 46.33386099972995,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "pool_bytes": 60525568,
+          "last_step_weight_bytes": 141641216,
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        }
+      ]
+    },
+    "relay-retain": {
+      "peak_mib": 83.55908203125,
+      "median_ms_per_step": 40.86190500005614,
+      "warm_range_ms": [
+        37.45933199999854,
+        138.7544699999853
+      ],
+      "mean_forward_h2d_mib": 106.21875,
+      "trials": [
+        {
+          "method": "relay-retain",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.657215399987763,
+          "calls": [
+            {
+              "seconds": 2.4361081999959424,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1823.5078125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 1.911740399998962,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1806.3828125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 6.937723499999265,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1807.3828125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1711.1328125,
+          "warm_forward_h2d_bytes": 111378432,
+          "median_warm_ms_per_step": 88.49463899998227,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "pool_bytes": 60525568,
+          "last_step_weight_bytes": 111378432,
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        },
+        {
+          "method": "relay-retain",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.962903199993889,
+          "calls": [
+            {
+              "seconds": 3.8869511999946553,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2065.40234375,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 4.8599883999995654,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2109.234375,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 1.872966599999927,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 2063.921875,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1835.02734375,
+          "warm_forward_h2d_bytes": 111378432,
+          "median_warm_ms_per_step": 67.32954999999492,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "pool_bytes": 60525568,
+          "last_step_weight_bytes": 111378432,
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        },
+        {
+          "method": "relay-retain",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.458105600002455,
+          "calls": [
+            {
+              "seconds": 2.3944021000061184,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1952.140625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.7302883000083966,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1952.328125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.036554200007231,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1960.765625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.047037199998158,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1948.453125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.039153300007456,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1962.640625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.222978499994497,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1987.390625,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            },
+            {
+              "seconds": 2.0013201999972807,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1963.453125,
+              "allocated_mib": 83.55908203125,
+              "reserved_mib": 100.0
+            }
+          ],
+          "baseline_device_mib": 1784.390625,
+          "warm_forward_h2d_bytes": 111378432,
+          "median_warm_ms_per_step": 40.86190500005614,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "pool_bytes": 60525568,
+          "last_step_weight_bytes": 111378432,
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        }
+      ]
+    },
+    "resident": {
+      "peak_mib": 164.4521484375,
+      "median_ms_per_step": 21.06409900006838,
+      "warm_range_ms": [
+        20.39889799983939,
+        21.70944799989229
+      ],
+      "mean_forward_h2d_mib": 0.0,
+      "trials": [
+        {
+          "method": "resident",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.334102499997243,
+          "calls": [
+            {
+              "seconds": 1.2936343000037596,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1947.98828125,
+              "allocated_mib": 164.4521484375,
+              "reserved_mib": 188.0
+            },
+            {
+              "seconds": 1.0199448999919696,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1945.92578125,
+              "allocated_mib": 164.4521484375,
+              "reserved_mib": 188.0
+            },
+            {
+              "seconds": 1.0468314000027021,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1954.98828125,
+              "allocated_mib": 164.4521484375,
+              "reserved_mib": 188.0
+            }
+          ],
+          "baseline_device_mib": 1765.48828125,
+          "warm_forward_h2d_bytes": 0,
+          "median_warm_ms_per_step": 20.667762999946717,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        },
+        {
+          "method": "resident",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 6.960028300003614,
+          "calls": [
+            {
+              "seconds": 1.3128894999972545,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1962.9765625,
+              "allocated_mib": 164.4521484375,
+              "reserved_mib": 188.0
+            },
+            {
+              "seconds": 1.059578500004136,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1967.6015625,
+              "allocated_mib": 164.4521484375,
+              "reserved_mib": 188.0
+            },
+            {
+              "seconds": 1.0854723999946145,
+              "max_abs_error": 0.0,
+              "device_sampled_peak_mib": 1946.2578125,
+              "allocated_mib": 164.4521484375,
+              "reserved_mib": 188.0
+            }
+          ],
+          "baseline_device_mib": 1724.9765625,
+          "warm_forward_h2d_bytes": 0,
+          "median_warm_ms_per_step": 21.450508999987505,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null
+        }
+      ]
+    },
+    "tensorrt": {
+      "peak_mib": 129.6962890625,
+      "median_ms_per_step": 43.55951699995785,
+      "warm_range_ms": [
+        42.76257399993483,
+        44.57034399994882
+      ],
+      "mean_forward_h2d_mib": 17.17890167236328,
+      "trials": [
+        {
+          "method": "tensorrt",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0",
+            "tensorrt": "10.8.0.43"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 50.84150109998882,
+          "calls": [
+            {
+              "seconds": 2.33046800000011,
+              "max_abs_error": 2.384185791015625e-06,
+              "device_sampled_peak_mib": 2096.6328125,
+              "allocated_mib": 129.6962890625,
+              "reserved_mib": 142.0
+            },
+            {
+              "seconds": 2.228517199997441,
+              "max_abs_error": 2.384185791015625e-06,
+              "device_sampled_peak_mib": 2160.6875,
+              "allocated_mib": 129.6962890625,
+              "reserved_mib": 142.0
+            },
+            {
+              "seconds": 2.194636200001696,
+              "max_abs_error": 2.384185791015625e-06,
+              "device_sampled_peak_mib": 2137.3125,
+              "allocated_mib": 129.6962890625,
+              "reserved_mib": 142.0
+            }
+          ],
+          "baseline_device_mib": 1671.7578125,
+          "warm_forward_h2d_bytes": 18013384,
+          "median_warm_ms_per_step": 44.23153399999137,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null,
+          "streamable_weight_bytes": 18000768,
+          "retained_streamable_weight_bytes": 0,
+          "context_device_bytes": 10081280,
+          "runtime_allocator_live_bytes": 135068684,
+          "different_rgb_values": 0
+        },
+        {
+          "method": "tensorrt",
+          "packages": {
+            "torch": "2.8.0+cu126",
+            "diffusers": "0.38.0",
+            "accelerate": "1.16.0",
+            "tensorrt": "10.8.0.43"
+          },
+          "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+          "seed": 42,
+          "steps": 50,
+          "dtype": "float32",
+          "batch": 1,
+          "setup_seconds": 47.02433420000307,
+          "calls": [
+            {
+              "seconds": 2.3322659999976167,
+              "max_abs_error": 2.7120113372802734e-06,
+              "device_sampled_peak_mib": 2255.30078125,
+              "allocated_mib": 129.666015625,
+              "reserved_mib": 142.0
+            },
+            {
+              "seconds": 2.161315499994089,
+              "max_abs_error": 2.7120113372802734e-06,
+              "device_sampled_peak_mib": 2273.90625,
+              "allocated_mib": 129.666015625,
+              "reserved_mib": 142.0
+            },
+            {
+              "seconds": 2.1381286999967415,
+              "max_abs_error": 2.7120113372802734e-06,
+              "device_sampled_peak_mib": 2279.21875,
+              "allocated_mib": 129.666015625,
+              "reserved_mib": 142.0
+            }
+          ],
+          "baseline_device_mib": 1795.375,
+          "warm_forward_h2d_bytes": 18013384,
+          "median_warm_ms_per_step": 42.994441999908304,
+          "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+          "target_peak_mib": 83.55908203125,
+          "selected_settings": null,
+          "streamable_weight_bytes": 18000768,
+          "retained_streamable_weight_bytes": 0,
+          "context_device_bytes": 10032128,
+          "runtime_allocator_live_bytes": 135036940,
+          "different_rgb_values": 0
+        }
+      ]
+    }
+  }
+}

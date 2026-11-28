@@ -1,0 +1,507 @@
+[
+  {
+    "method": "resident",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 7.5619796999963,
+    "calls": [
+      {
+        "seconds": 1.4865901000011945,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1677.72265625,
+        "allocated_mib": 164.4521484375,
+        "reserved_mib": 188.0
+      },
+      {
+        "seconds": 1.1614499999996042,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1704.28515625,
+        "allocated_mib": 164.4521484375,
+        "reserved_mib": 188.0
+      },
+      {
+        "seconds": 1.119322500002454,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1704.66015625,
+        "allocated_mib": 164.4521484375,
+        "reserved_mib": 188.0
+      },
+      {
+        "seconds": 1.0657665000035195,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1696.97265625,
+        "allocated_mib": 164.4521484375,
+        "reserved_mib": 188.0
+      },
+      {
+        "seconds": 1.1907850000134204,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1721.78515625,
+        "allocated_mib": 164.4521484375,
+        "reserved_mib": 188.0
+      }
+    ],
+    "baseline_device_mib": 1775.09765625,
+    "warm_forward_h2d_bytes": 0,
+    "median_warm_ms_per_step": 22.807725000020582,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed"
+  },
+  {
+    "method": "tensorrt",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0",
+      "tensorrt": "10.8.0.43"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 29.193328899986227,
+    "calls": [
+      {
+        "seconds": 2.354919699995662,
+        "max_abs_error": 2.652406692504883e-06,
+        "device_sampled_peak_mib": 2198.53515625,
+        "allocated_mib": 0.08203125,
+        "reserved_mib": 2.0
+      },
+      {
+        "seconds": 2.1743442000006326,
+        "max_abs_error": 2.652406692504883e-06,
+        "device_sampled_peak_mib": 2190.97265625,
+        "allocated_mib": 0.08203125,
+        "reserved_mib": 2.0
+      },
+      {
+        "seconds": 2.165021599997999,
+        "max_abs_error": 2.652406692504883e-06,
+        "device_sampled_peak_mib": 2233.16015625,
+        "allocated_mib": 0.08203125,
+        "reserved_mib": 2.0
+      },
+      {
+        "seconds": 2.153399199989508,
+        "max_abs_error": 2.652406692504883e-06,
+        "device_sampled_peak_mib": 2233.16015625,
+        "allocated_mib": 0.08203125,
+        "reserved_mib": 2.0
+      },
+      {
+        "seconds": 2.1394130999979097,
+        "max_abs_error": 2.652406692504883e-06,
+        "device_sampled_peak_mib": 2197.97265625,
+        "allocated_mib": 0.08203125,
+        "reserved_mib": 2.0
+      }
+    ],
+    "baseline_device_mib": 2043.97265625,
+    "warm_forward_h2d_bytes": 18013384,
+    "median_warm_ms_per_step": 43.18420799987507,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+    "streamable_weight_bytes": 18000768,
+    "retained_streamable_weight_bytes": 0,
+    "context_device_bytes": 9884672,
+    "different_rgb_values": 0
+  },
+  {
+    "method": "diffusers-prefetch",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 6.5528876000025775,
+    "calls": [
+      {
+        "seconds": 2.9214827999967383,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2233.51953125,
+        "allocated_mib": 89.96923828125,
+        "reserved_mib": 120.0
+      },
+      {
+        "seconds": 2.176855199999409,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2255.53515625,
+        "allocated_mib": 89.96923828125,
+        "reserved_mib": 120.0
+      },
+      {
+        "seconds": 2.1252714000002015,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2243.03515625,
+        "allocated_mib": 89.96923828125,
+        "reserved_mib": 120.0
+      },
+      {
+        "seconds": 2.0898387000052026,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2248.41015625,
+        "allocated_mib": 89.96923828125,
+        "reserved_mib": 120.0
+      },
+      {
+        "seconds": 1.9562834999960614,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2253.72265625,
+        "allocated_mib": 89.96923828125,
+        "reserved_mib": 120.0
+      }
+    ],
+    "baseline_device_mib": 1735.01171875,
+    "warm_forward_h2d_bytes": 142985228,
+    "median_warm_ms_per_step": 42.15110100005404,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed"
+  },
+  {
+    "method": "diffusers-block",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 7.244650699998601,
+    "calls": [
+      {
+        "seconds": 5.419326799994451,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1753.87890625,
+        "allocated_mib": 65.37646484375,
+        "reserved_mib": 76.0
+      },
+      {
+        "seconds": 4.508240499999374,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1762.25390625,
+        "allocated_mib": 65.37646484375,
+        "reserved_mib": 76.0
+      },
+      {
+        "seconds": 4.482699000000139,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1791.25390625,
+        "allocated_mib": 65.37646484375,
+        "reserved_mib": 76.0
+      },
+      {
+        "seconds": 4.352848199996515,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1741.75390625,
+        "allocated_mib": 65.37646484375,
+        "reserved_mib": 76.0
+      },
+      {
+        "seconds": 4.584244999990915,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1741.19140625,
+        "allocated_mib": 65.37646484375,
+        "reserved_mib": 76.0
+      }
+    ],
+    "baseline_device_mib": 1554.19140625,
+    "warm_forward_h2d_bytes": 142985228,
+    "median_warm_ms_per_step": 89.90939499999513,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed"
+  },
+  {
+    "method": "mmgp",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0",
+      "mmgp": "3.8.2"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 7.634511800002656,
+    "calls": [
+      {
+        "seconds": 3.8804297000024235,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2136.06640625,
+        "allocated_mib": 77.69580078125,
+        "reserved_mib": 124.0
+      },
+      {
+        "seconds": 3.3824878000013996,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2160.66015625,
+        "allocated_mib": 77.69580078125,
+        "reserved_mib": 124.0
+      },
+      {
+        "seconds": 3.324158499992336,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2230.72265625,
+        "allocated_mib": 77.69580078125,
+        "reserved_mib": 124.0
+      },
+      {
+        "seconds": 3.202120299989474,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2213.47265625,
+        "allocated_mib": 77.69580078125,
+        "reserved_mib": 124.0
+      },
+      {
+        "seconds": 3.353214200004004,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2163.03515625,
+        "allocated_mib": 77.69580078125,
+        "reserved_mib": 124.0
+      }
+    ],
+    "baseline_device_mib": 1994.36328125,
+    "warm_forward_h2d_bytes": 248040960,
+    "median_warm_ms_per_step": 66.7737269999634,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed"
+  },
+  {
+    "method": "accelerate-cpu",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 7.461447399997269,
+    "calls": [
+      {
+        "seconds": 6.603834199995617,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1615.4453125,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 6.670996000000741,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2031.234375,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 6.9051944999955595,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2076.796875,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 6.572013999990304,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1935.1953125,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 6.5004564999981085,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1609.16015625,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      }
+    ],
+    "baseline_device_mib": 1481.09765625,
+    "warm_forward_h2d_bytes": 142985228,
+    "median_warm_ms_per_step": 132.43009999991045,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed"
+  },
+  {
+    "method": "accelerate-disk",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 9.776416099994094,
+    "calls": [
+      {
+        "seconds": 17.46294759999728,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2007.7265625,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 15.289964800002053,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1967.890625,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 15.33756899999571,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1599.56640625,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 15.799024099993403,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1602.31640625,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      },
+      {
+        "seconds": 16.68932940000377,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 1602.62890625,
+        "allocated_mib": 28.77880859375,
+        "reserved_mib": 46.0
+      }
+    ],
+    "baseline_device_mib": 1511.12890625,
+    "warm_forward_h2d_bytes": 142985228,
+    "median_warm_ms_per_step": 311.36593099989113,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed"
+  },
+  {
+    "method": "relay-reload",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 6.424818800005596,
+    "calls": [
+      {
+        "seconds": 2.8011082999873906,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2126.03515625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 2.4785004000004847,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2158.78515625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 2.616192300003604,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2229.41015625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 2.587475699998322,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2230.97265625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 2.285486100008711,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2175.09765625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      }
+    ],
+    "baseline_device_mib": 1998.91015625,
+    "warm_forward_h2d_bytes": 141641216,
+    "median_warm_ms_per_step": 50.659760999988066,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+    "pool_bytes": 60525568,
+    "last_step_weight_bytes": 141641216
+  },
+  {
+    "method": "relay-retain",
+    "packages": {
+      "torch": "2.8.0+cu126",
+      "diffusers": "0.38.0",
+      "accelerate": "1.16.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "seed": 42,
+    "steps": 50,
+    "dtype": "float32",
+    "batch": 1,
+    "setup_seconds": 6.4995381999906385,
+    "calls": [
+      {
+        "seconds": 2.169585800002096,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2174.66015625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 1.7955197999981465,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2178.34765625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 2.161806300005992,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2191.03515625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 2.109474600001704,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2173.53515625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      },
+      {
+        "seconds": 1.8442945999995572,
+        "max_abs_error": 0.0,
+        "device_sampled_peak_mib": 2132.72265625,
+        "allocated_mib": 83.55908203125,
+        "reserved_mib": 100.0
+      }
+    ],
+    "baseline_device_mib": 2014.72265625,
+    "warm_forward_h2d_bytes": 111378432,
+    "median_warm_ms_per_step": 39.53769200001261,
+    "sha256_rgb8": "2de9cbd5b0555724b016074bbde0d05ab484da29c032ffde079353b987b369ed",
+    "pool_bytes": 60525568,
+    "last_step_weight_bytes": 111378432
+  }
+]
