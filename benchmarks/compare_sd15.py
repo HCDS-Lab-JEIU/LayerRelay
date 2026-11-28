@@ -18,6 +18,8 @@ from .verify_vision import FinalImage, Stem, stream_blocks
 PROMPT = "A photograph of a red fox standing in fresh snow in a pine forest, soft morning light, detailed wildlife photography"
 METHODS = ("resident", "diffusers-prefetch", "relay-retain")
 SUPPLY_METHODS = ("diffusers-prefetch", "relay-retain", "relay-ram")
+NODE_METHODS = ("relay-ram-nodes", "diffusers-prefetch", "relay-ram")
+STORAGE_METHODS = ("diffusers-disk", "relay-file-bounded", "diffusers-prefetch")
 MIB = 2**20
 REVISION = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
 
@@ -42,14 +44,16 @@ class ConditionalStage(nn.Module):
 
 
 def backend(unet, method, scratch):
-    if method in ("relay-retain", "relay-ram"):
+    if method in ("relay-retain", "relay-ram", "relay-ram-nodes", "relay-file-bounded"):
         blocks = [ConditionalStage(b, "down") for b in unet.down_blocks]
         blocks.append(ConditionalStage(unet.mid_block, "mid"))
         blocks.extend(ConditionalStage(b, "up") for b in unet.up_blocks)
         head = FinalImage(unet.conv_norm_out, unet.conv_act, unet.conv_out)
-        runner = stream_blocks(Stem(unet.conv_in), head, blocks, scratch, 2048)
+        policy = "nodes" if method == "relay-ram-nodes" else "packed"
+        runner = stream_blocks(Stem(unet.conv_in), head, blocks, scratch, 2048, pool_policy=policy,
+                               host_budget="128MiB" if method == "relay-file-bounded" else None)
         runner.preload_seconds = 0.0
-        if method == "relay-ram":
+        if method in ("relay-ram", "relay-ram-nodes"):
             start = perf_counter()
             weights = [bytearray(size) for _, size in runner.layouts]
             for i, payload in enumerate(weights):
@@ -70,7 +74,9 @@ def backend(unet, method, scratch):
     else:
         from diffusers.hooks import apply_group_offloading
         apply_group_offloading(unet, onload_device=torch.device("cuda:0"), offload_type="block_level",
-                               num_blocks_per_group=1, use_stream=True)
+                               num_blocks_per_group=1, use_stream=True,
+                               record_stream=method == "diffusers-disk",
+                               offload_to_disk_path=str(scratch) if method == "diffusers-disk" else None)
     return lambda x, t, context: unet(x, t, encoder_hidden_states=context).sample, None
 
 
@@ -91,14 +97,24 @@ def run(args, scratch):
     from transformers import CLIPTextModel, CLIPTokenizer
 
     folder = args.checkpoint
+    setup_start = perf_counter()
     tokenizer = CLIPTokenizer.from_pretrained(folder / "tokenizer", local_files_only=True)
     text = CLIPTextModel.from_pretrained(folder / "text_encoder", local_files_only=True).eval()
     vae = AutoencoderKL.from_pretrained(folder / "vae", local_files_only=True).eval().cuda()
-    unet = UNet2DConditionModel.from_pretrained(folder / "unet", local_files_only=True).eval()
+    if args.method == "relay-file-bounded":
+        # Safetensors pages remain file backed while each block is exported and released.
+        from safetensors.torch import load_file
+        with torch.device("meta"):
+            unet = UNet2DConditionModel.from_config(UNet2DConditionModel.load_config(folder / "unet")).eval()
+        unet.load_state_dict(load_file(folder / "unet/diffusion_pytorch_model.safetensors"), assign=True)
+    else:
+        unet = UNet2DConditionModel.from_pretrained(folder / "unet", local_files_only=True).eval()
     sizes = {k: sum(p.numel()*p.element_size() for p in m.parameters())
              for k,m in (("unet",unet),("vae",vae),("text_encoder",text))}
     scheduler = DDIMScheduler.from_pretrained(folder / "scheduler", local_files_only=True)
     predict, runner = backend(unet, args.method, scratch)
+    torch.cuda.synchronize()
+    setup_seconds = perf_counter() - setup_start
     rows = []
     run_hashes = []
     for idx in range(args.runs):
@@ -155,17 +171,24 @@ def run(args, scratch):
                   unequal_final_rgb_values=int((pixels!=ref_pixels).sum()),
                   max_rgb_error=int((pixels.short()-ref_pixels.short()).abs().max()),
                   image_sha256=images, run_rgb8_sha256=run_hashes)
+    report.update(setup_seconds=setup_seconds, first_image_including_setup=setup_seconds + rows[0]["seconds"])
+    if args.method == "diffusers-disk":
+        report["offload_files"] = len(list(scratch.rglob("*.safetensors")))
+        if not report["offload_files"]:
+            raise ValueError("Diffusers did not create disk-offload files")
     if runner:
         report.update(pool_limit_mib=2048,actual_pool_mib=runner.pool.numel()/MIB,
                       slots=runner.plan.slots, groups=runner.plan.groups, preferred=runner.preferred,
                       preload_seconds=runner.preload_seconds,
-                      preloaded_bytes=sum(size for _, size in runner.layouts) if args.method == "relay-ram" else 0)
+                      preloaded_bytes=sum(size for _, size in runner.layouts) if args.method in ("relay-ram", "relay-ram-nodes") else 0,
+                      staging_bytes=runner.host.numel(), staging_shape=list(runner.host.shape),
+                      reader_workers=runner.reader_workers, slot_bytes=runner.plan.slot_bytes,
+                      block_bytes=[size for _, size in runner.layouts],
+                      node_slots=runner.node_slots, final_slot_contents=runner.contents)
     (args.work/f"{args.method}.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 
 
 def publish_supply(work, output):
-    import matplotlib.pyplot as plt
-
     reports = {m: json.loads((work / f"{m}.json").read_text()) for m in SUPPLY_METHODS}
     disk, ram = reports["relay-retain"], reports["relay-ram"]
     for field in ("actual_pool_mib", "slots", "groups", "preferred"):
@@ -174,11 +197,25 @@ def publish_supply(work, output):
     for a, b in zip(disk["runs"], ram["runs"], strict=True):
         if a["h2d_weight_bytes_per_step"] != b["h2d_weight_bytes_per_step"]:
             raise ValueError("Different weight transfer schedules")
+    publish_comparison(output, reports, "supply", ["Diffusers prefetch", "LayerRelay / file", "LayerRelay / RAM"])
+
+
+def publish_nodes(work, output):
+    reports = {m: json.loads((work / f"{m}.json").read_text()) for m in ("diffusers-prefetch", "relay-ram", "relay-ram-nodes")}
+    packed, nodes = reports["relay-ram"], reports["relay-ram-nodes"]
+    for field in ("pool_limit_mib", "preloaded_bytes", "block_bytes"):
+        if nodes[field] != packed[field]:
+            raise ValueError(f"Different inputs for pool policy comparison: {field}")
+    publish_comparison(output, reports, "nodes", ["Diffusers prefetch", "LayerRelay / packed", "LayerRelay / nodes"])
+
+
+def publish_comparison(output, reports, name, labels):
+    import matplotlib.pyplot as plt
+
     if any(r["max_abs_latent_error"] or r["unequal_final_rgb_values"] for r in reports.values()):
         raise ValueError("Outputs differ from the resident reference")
     output.mkdir(parents=True, exist_ok=True)
-    (output / "supply.json").write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8")
-    labels = ["Diffusers prefetch", "LayerRelay / file", "LayerRelay / RAM"]
+    (output / f"{name}.json").write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8")
     fig, ax = plt.subplots(figsize=(7, 2.4), layout="constrained")
     times = [r["warm_seconds"] for r in reports.values()]
     bars = ax.barh(labels, times, color=["#da884c", "#71828a", "#19756d"])
@@ -187,8 +224,16 @@ def publish_supply(work, output):
     ax.bar_label(bars, fmt="%.2f", padding=4)
     ax.set_xlabel("Warm generation (seconds per image)")
     ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig(output / "supply.png", dpi=140)
+    fig.savefig(output / f"{name}.png", dpi=140)
     plt.close(fig)
+
+
+def publish_storage(work, output):
+    reports = {m: json.loads((work / f"{m}.json").read_text()) for m in STORAGE_METHODS}
+    relay = reports["relay-file-bounded"]
+    if relay["staging_bytes"] > 128 * MIB or relay["preloaded_bytes"]:
+        raise ValueError("Bounded file supply exceeded its host staging budget")
+    publish_comparison(output, reports, "storage", ["Diffusers / disk", "LayerRelay / disk", "Diffusers / RAM"])
 
 
 def publish_results(work, output):
@@ -231,8 +276,11 @@ def publish_results(work, output):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--method", choices=(*METHODS, "relay-ram"))
-    p.add_argument("--supply", action="store_true", help="Compare file vs RAM supply and Diffusers against a fresh resident reference")
+    p.add_argument("--method", choices=(*METHODS, "relay-ram", "relay-ram-nodes", "relay-file-bounded", "diffusers-disk"))
+    suites = p.add_mutually_exclusive_group()
+    suites.add_argument("--supply", action="store_true", help="Compare file vs RAM supply and Diffusers against a fresh resident reference")
+    suites.add_argument("--nodes", action="store_true", help="Compare RAM-backed packed and node policies with Diffusers")
+    suites.add_argument("--storage", action="store_true", help="Compare local checkpoint startup and disk-backed inference")
     p.add_argument("--runs", type=int, default=3)
     p.add_argument("--checkpoint",type=Path, default=Path("models/sd15"))
     p.add_argument("--work",type=Path,default=Path(".cache/sd15-comparison"))
@@ -253,10 +301,15 @@ def main():
         with tempfile.TemporaryDirectory(dir=args.work) as tmp, torch.cuda.stream(torch.cuda.Stream()):
             run(args, Path(tmp))
     else:
-        methods = ("resident", *SUPPLY_METHODS) if args.supply else METHODS
+        methods, publish = METHODS, publish_results
+        if args.storage:
+            methods, publish = ("resident", *STORAGE_METHODS), publish_storage
+        elif args.nodes:
+            methods, publish = ("resident", *NODE_METHODS), publish_nodes
+        elif args.supply:
+            methods, publish = ("resident", *SUPPLY_METHODS), publish_supply
         for m in methods:
             subprocess.run([sys.executable,"-m","benchmarks.compare_sd15",*sys.argv[1:],"--method",m],check=True)
-        publish = publish_supply if args.supply else publish_results
         publish(args.work, Path("benchmarks/results/sd15"))
 
 

@@ -10,14 +10,15 @@ from torch import nn
 from layerrelay import StreamingModel, write_layer
 
 
-def stream_blocks(stem, head, blocks, directory, pool_mib):
+def stream_blocks(stem, head, blocks, directory, pool_mib, *, pool_policy="packed", host_budget=None):
     paths = []
     for i, block in enumerate(blocks):
         path = Path(directory) / f"{i}.weights"
         write_layer(path, block)
         block.to("meta")
         paths.append(path)
-    return StreamingModel(stem, head, blocks, paths, pool_mib * 2**20)
+    return StreamingModel(stem, head, blocks, paths, pool_mib * 2**20,
+                          pool_policy=pool_policy, host_budget=host_budget)
 
 
 class Stem(nn.Module):

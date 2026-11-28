@@ -18,7 +18,7 @@ class NodePoolTests(unittest.TestCase):
             self.assertEqual(retained, expected)
             self.assertLessEqual(plan.slots * plan.slot_bytes, budget)
 
-    def check_recycling(self, device):
+    def check_recycling(self, device, host_budget=None):
         with tempfile.TemporaryDirectory() as tmp:
             layers = [nn.Linear(4, 4, bias=False).eval() for _ in range(8)]
             x = torch.randn(3, 4, device=device)
@@ -29,7 +29,9 @@ class NodePoolTests(unittest.TestCase):
                 expected = nn.Sequential(*layers).to(device)(x)
             runner = StreamingModel(nn.Identity(), nn.Identity(), [m.to("meta") for m in layers],
                                     paths, 384, device, pool_policy="nodes", reader_workers=3,
-                                    reuse_counts=[1, 8, 1, 7, 1, 6, 1, 5])
+                                    reuse_counts=[1, 8, 1, 7, 1, 6, 1, 5], host_budget=host_budget)
+            if host_budget:
+                self.assertLessEqual(runner.host.numel(), host_budget)
             self.assertEqual(set(runner.node_slots), {1, 3, 5, 7})
             for amount in (512, 256, 256):
                 torch.testing.assert_close(runner(x), expected)
@@ -40,7 +42,9 @@ class NodePoolTests(unittest.TestCase):
 
     def test_cpu(self):
         self.check_recycling("cpu")
+        self.check_recycling("cpu", 21)
 
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA unavailable")
     def test_cuda(self):
         self.check_recycling("cuda")
+        self.check_recycling("cuda", 21)

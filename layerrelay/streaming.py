@@ -60,7 +60,8 @@ class StreamingModel:
 
     def __init__(self, input_layer, output_layer, layers, paths, budget, device="cuda",
                  *, read_layer=None, retain_weights=True, reuse_counts=None,
-                 execution_model=None, concrete_args=None, pool_policy="packed", reader_workers=None):
+                 execution_model=None, concrete_args=None, pool_policy="packed", reader_workers=None,
+                 host_budget=None):
         self.device = torch.device(device)
         self.cuda = self.device.type == "cuda"
         if self.device.type not in ("cpu", "cuda"):
@@ -124,7 +125,18 @@ class StreamingModel:
         self.pool = torch.empty((self.plan.slots, self.plan.slot_bytes),
                                 device=self.device, dtype=torch.uint8)
         staging_slots = self.plan.slots if self.node_slots is None else min(self.plan.slots, self.reader_workers + 1)
-        self.host = torch.empty((staging_slots, self.plan.slot_bytes), dtype=torch.uint8, pin_memory=self.cuda, device="cpu")
+        width = self.plan.slot_bytes
+        if host_budget is not None:
+            limit = parse_budget(host_budget)
+            if limit == "auto":
+                import psutil
+                limit = max(1, psutil.virtual_memory().available // 8)
+            staging_slots = min(staging_slots, limit)
+            width = min(width, limit // staging_slots)
+        self.chunked = width < self.plan.slot_bytes
+        if self.chunked and read_layer is not None:
+            raise ValueError("Sub-slot host buffers require a file-backed shard reader")
+        self.host = torch.empty((staging_slots, width), dtype=torch.uint8, pin_memory=self.cuda, device="cpu")
         self.lock = Lock()
         if self.cuda:
             self.copy_stream = torch.cuda.Stream(device=self.device)
@@ -153,6 +165,61 @@ class StreamingModel:
             offset += size
         return offset
 
+    def _file_chunks(self, group):
+        width = self.host.shape[1]
+        for i in range(*group):
+            fields, size = self.layouts[i]
+            with self.paths[i].open("rb") as source:
+                if json.loads(source.readline()) != signature(fields):
+                    raise ValueError(f"Layer schema mismatch: {self.paths[i]}")
+                base = source.tell()
+            for offset in range(0, size, width):
+                yield self.paths[i], base + offset, min(width, size - offset)
+
+    def _read_chunk(self, chunk, staging):
+        path, position, length = chunk
+        if self.cuda:
+            self.ready[staging].synchronize()
+        target = memoryview(self.host[staging, :length].numpy())
+        with path.open("rb", buffering=0) as source:
+            source.seek(position)
+            if source.readinto(target) != length:
+                raise EOFError(f"Incomplete layer: {path}")
+        return length
+
+    def _copy_file_group(self, group, gpu_slot, compute, reader):
+        """Bound outstanding reads by the number of reusable host buffers."""
+        if self.read_layer != self._read_shard:
+            raise ValueError("Sub-slot host buffers require a file-backed shard reader")
+        chunks = iter(self._file_chunks(group))
+        pending = deque()
+        for staging in range(len(self.host)):
+            chunk = next(chunks, None)
+            if chunk is None:
+                break
+            pending.append((staging, reader.submit(self._read_chunk, chunk, staging)))
+        if self.cuda:
+            self.copy_stream.wait_event(self.done[gpu_slot])
+        offset = 0
+        while pending:
+            staging, result = pending.popleft()
+            length = result.result()
+            dest = self.pool[gpu_slot, offset:offset + length]
+            buf = self.host[staging, :length]
+            if self.cuda:
+                with torch.cuda.stream(self.copy_stream):
+                    dest.copy_(buf, non_blocking=True)
+                    self.ready[staging].record(self.copy_stream)
+            else:
+                dest.copy_(buf)
+            offset += length
+            chunk = next(chunks, None)
+            if chunk is not None:
+                pending.append((staging, reader.submit(self._read_chunk, chunk, staging)))
+        if self.cuda:
+            compute.wait_stream(self.copy_stream)
+        return offset
+
     @torch.inference_mode()
     def __call__(self, inputs, **block_kwargs):
         with self.lock, ThreadPoolExecutor(max_workers=self.reader_workers) as reader:
@@ -169,7 +236,7 @@ class StreamingModel:
                     slot = self.node_slots.get(i)
                     steps.append((slot, slot is None or contents[slot] != i))
             staging_slots = len(self.host)
-            misses = [i for i, (_, load) in enumerate(steps) if load]
+            misses = [] if self.chunked else [i for i, (_, load) in enumerate(steps) if load]
             pending = [reader.submit(self._read, groups[i], s, False)
                        for s, i in enumerate(misses[:staging_slots])]
             miss = 0
@@ -185,7 +252,9 @@ class StreamingModel:
                     if streaming_node:
                         slot = available.popleft()
                     contents[slot] = index
-                    if load:
+                    if load and self.chunked:
+                        self.last_transfer_bytes += self._copy_file_group(group, slot, compute, reader)
+                    elif load:
                         staging = miss % staging_slots
                         used = pending[staging].result()
                         if self.cuda:
