@@ -6,6 +6,7 @@ import torch
 from torch import nn
 
 from layerrelay.streaming import StreamingModel, write_layer
+from layerrelay.budget import parse_budget
 
 
 class ResidualBlock(nn.Module):
@@ -23,11 +24,16 @@ def main():
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--width", type=int, default=256)
     parser.add_argument("--layers", type=int, default=18)
-    parser.add_argument("--pool-mib", type=float, default=6)
+    pool = parser.add_mutually_exclusive_group()
+    pool.add_argument("--pool", type=parse_budget, help="Weight pool limit, e.g. auto, 512MB or 1GiB")
+    pool.add_argument("--pool-mib", type=float, default=6, help="Weight pool limit in MiB (default: 6)")
     parser.add_argument("--verify", action="store_true", help="Also allocate a resident reference model")
     args = parser.parse_args()
     if min(args.width, args.layers, args.pool_mib) <= 0:
         parser.error("width, layers and pool-mib must be positive")
+    budget = args.pool if args.pool is not None else int(args.pool_mib * 2**20)
+    if budget == "auto" and args.device != "cuda":
+        parser.error("--pool auto requires --device cuda")
     torch.manual_seed(7)
     device = torch.device(args.device)
     input_layer = nn.Linear(args.width, args.width)
@@ -48,9 +54,10 @@ def main():
                 templates.append(ResidualBlock(args.width, inner))
             paths.append(path)
         runner = StreamingModel(input_layer, output_layer, templates, paths,
-                                int(args.pool_mib * 2**20), device)
+                                budget, device)
         plan = runner.plan
-        print(f"{sum(size for _, size in runner.layouts):,} intermediate weight bytes; "
+        print(f"{runner.pool_budget_bytes:,} byte pool limit; "
+              f"{sum(size for _, size in runner.layouts):,} intermediate weight bytes; "
               f"{plan.slots} x {plan.slot_bytes:,} pool bytes; {len(plan.groups)} weight groups")
         pointer = runner.pool.data_ptr()
         for batch in (1, 4):

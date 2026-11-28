@@ -10,6 +10,7 @@ import torch
 from torch import nn
 from torch.func import functional_call
 
+from .budget import parse_budget
 from .execution_profile import block_call_counts
 from .scheduler import assign_slots, preferred_group, schedule
 
@@ -78,7 +79,9 @@ class StreamingModel:
                 raise ValueError("Build intermediate module templates on the meta device")
             self.layouts.append((fields, size))
         sizes = [size for _, size in self.layouts]
-        self.plan = schedule(sizes, budget)
+        budget = parse_budget(budget)
+        if budget == "auto" and not self.cuda:
+            raise ValueError("Automatic sizing uses CUDA free memory; choose a fixed size for CPU")
         self.expected_calls = None
         if execution_model is not None:
             if reuse_counts is not None:
@@ -88,14 +91,23 @@ class StreamingModel:
             reuse_counts = tuple(max(0, n - 1) for n in self.expected_calls)
         elif concrete_args is not None:
             raise ValueError("concrete_args requires an execution_model")
+        if budget == "auto":
+            self.input = input_layer.to(self.device).eval()
+            self.output = output_layer.to(self.device).eval()
+            free, _ = torch.cuda.mem_get_info(self.device)
+            self.pool_budget_bytes = free // 2
+        else:
+            self.pool_budget_bytes = budget
+        self.plan = schedule(sizes, self.pool_budget_bytes)
         self.preferred = preferred_group(self.plan.groups, sizes, reuse_counts)
         self.reuse_declared = (any(n > 1 for n in self.expected_calls)
                                if self.expected_calls is not None else reuse_counts is not None)
         self.retain_weights = retain_weights
         self.contents = [None] * self.plan.slots
         self.last_transfer_bytes = 0
-        self.input = input_layer.to(self.device).eval()
-        self.output = output_layer.to(self.device).eval()
+        if budget != "auto":
+            self.input = input_layer.to(self.device).eval()
+            self.output = output_layer.to(self.device).eval()
         self.pool = torch.empty((self.plan.slots, self.plan.slot_bytes),
                                 device=self.device, dtype=torch.uint8)
         self.host = torch.empty_like(self.pool, device="cpu", pin_memory=self.cuda)

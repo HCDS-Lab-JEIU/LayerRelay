@@ -126,17 +126,15 @@ def measure(runner, ids, runs, mode, weight_bytes):
         elapsed = (perf_counter() - start) * 1000
         if mode == "stream":
             transfers.append(runner.last_transfer_bytes)
-        if i == 0:
-            first_call_ms = elapsed
-        if i >= 2:
-            times.append(elapsed)
+        times.append(elapsed)
         final = result.cpu()
         del result
     assert torch.isfinite(final).all() and final.abs().max() > 0
+    steady = times[2:]
     report = dict(mode=mode, gpu=torch.cuda.get_device_name(), batch=len(ids), tokens=ids.numel(),
-                  weights_mib=weight_bytes/MIB, times_ms=times, median_ms=statistics.median(times),
-                  first_call_ms=first_call_ms,
-                  tokens_per_second=ids.numel()*1000/statistics.median(times),
+                  weights_mib=weight_bytes/MIB, times_ms=steady, median_ms=statistics.median(steady),
+                  first_call_ms=times[0], second_call_ms=times[1],
+                  tokens_per_second=ids.numel()*1000/statistics.median(steady),
                   peak_allocated_mib=torch.cuda.max_memory_allocated()/MIB,
                   peak_reserved_mib=torch.cuda.max_memory_reserved()/MIB,
                   output_sha256=hashlib.sha256(final.numpy().tobytes()).hexdigest())
