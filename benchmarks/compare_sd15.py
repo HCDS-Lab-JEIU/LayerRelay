@@ -43,15 +43,76 @@ class ConditionalStage(nn.Module):
         return x, skips[:-count]
 
 
-def backend(unet, method, scratch):
-    if method in ("relay-retain", "relay-ram", "relay-ram-nodes", "relay-file-bounded"):
+MATCH_METHODS = ("mmgp", "accelerate-disk", "relay-file-bounded", "relay-file-reload")
+
+
+def matched_backend(unet, method, scratch, resident_mib):
+    # Keep real weights resident; native offload hooks handle the other leaves.
+    leaves = {m: n for n, m in unet.named_modules() if list(m.parameters(recurse=False))}
+    order = {}
+    def record(module, inputs):
+        order.setdefault(module, len(order))
+    hooks = [m.register_forward_pre_hook(record) for m in leaves]
+    try:
+        unet(torch.zeros(1, 4, 8, 8), 1, encoder_hidden_states=torch.zeros(1, 77, 768))
+    finally:
+        for hook in hooks:
+            hook.remove()
+    if set(order) != set(leaves):
+        raise RuntimeError("U-Net contains untraced weights")
+    remaining = resident_mib * MIB
+    streamed = []
+    for module in order:
+        size = sum(p.numel() * p.element_size() for p in module.parameters(recurse=False))
+        if list(module.children()):
+            raise ValueError("Cannot independently place non-leaf weights")
+        if size <= remaining:
+            module.cuda()
+            remaining -= size
+        else:
+            streamed.append((module, size))
+    if method == "accelerate-disk":
+        from accelerate import disk_offload
+        for module, _ in streamed:
+            disk_offload(module, str(scratch / leaves[module]), execution_device=torch.device("cuda:0"))
+        return lambda x, t, c: unet(x, t, encoder_hidden_states=c).sample, None
+    from mmgp import offload
+    class Tower(nn.Module):
+        def __init__(self):
+            super().__init__()
+            groups = []
+            used = 0
+            for module, size in streamed:
+                if not groups or used + size > 64 * MIB:
+                    groups.append(nn.ModuleList())
+                    used = 0
+                groups[-1].append(module)
+                used += size
+            self.groups = nn.ModuleList(groups)
+
+        def forward(self, x, t, context):
+            return unet(x, t, encoder_hidden_states=context).sample
+
+    wrapper = Tower()
+    offload.all({"transformer": wrapper}, budgets={"transformer": 64}, pinnedMemory=True,
+                quantizeTransformer=False, convertWeightsFloatTo=None, asyncTransfers=True)
+    torch.set_default_device("cpu")
+    return wrapper, None
+
+
+def backend(unet, method, scratch, resident_mib=0):
+    if method in ("mmgp", "accelerate-disk"):
+        return matched_backend(unet, method, scratch, resident_mib)
+    if method in ("relay-retain", "relay-ram", "relay-ram-nodes", "relay-file-bounded", "relay-file-reload"):
         blocks = [ConditionalStage(b, "down") for b in unet.down_blocks]
         blocks.append(ConditionalStage(unet.mid_block, "mid"))
         blocks.extend(ConditionalStage(b, "up") for b in unet.up_blocks)
         head = FinalImage(unet.conv_norm_out, unet.conv_act, unet.conv_out)
         policy = "nodes" if method == "relay-ram-nodes" else "packed"
         runner = stream_blocks(Stem(unet.conv_in), head, blocks, scratch, 2048, pool_policy=policy,
-                               host_budget="128MiB" if method == "relay-file-bounded" else None)
+                               host_budget="128MiB" if method.startswith("relay-file-") else None)
+        if method == "relay-file-reload":
+            runner.retain_weights = False
         runner.preload_seconds = 0.0
         if method in ("relay-ram", "relay-ram-nodes"):
             start = perf_counter()
@@ -101,7 +162,7 @@ def run(args, scratch):
     tokenizer = CLIPTokenizer.from_pretrained(folder / "tokenizer", local_files_only=True)
     text = CLIPTextModel.from_pretrained(folder / "text_encoder", local_files_only=True).eval()
     vae = AutoencoderKL.from_pretrained(folder / "vae", local_files_only=True).eval().cuda()
-    if args.method == "relay-file-bounded":
+    if args.method in MATCH_METHODS:
         # Safetensors pages remain file backed while each block is exported and released.
         from safetensors.torch import load_file
         with torch.device("meta"):
@@ -112,7 +173,7 @@ def run(args, scratch):
     sizes = {k: sum(p.numel()*p.element_size() for p in m.parameters())
              for k,m in (("unet",unet),("vae",vae),("text_encoder",text))}
     scheduler = DDIMScheduler.from_pretrained(folder / "scheduler", local_files_only=True)
-    predict, runner = backend(unet, args.method, scratch)
+    predict, runner = backend(unet, args.method, scratch, args.resident_mib)
     torch.cuda.synchronize()
     setup_seconds = perf_counter() - setup_start
     rows = []
@@ -129,7 +190,7 @@ def run(args, scratch):
         x *= scheduler.init_noise_sigma
         frames = [x.cpu()]
         transfers = []
-        for t in scheduler.timesteps:
+        for t in scheduler.timesteps[:3] if args.probe else scheduler.timesteps:
             model_input = scheduler.scale_model_input(torch.cat([x,x]), t)
             negative, positive = predict(model_input,t,context).chunk(2)
             if runner:
@@ -148,6 +209,11 @@ def run(args, scratch):
         if runner:
             rows[-1]["h2d_weight_bytes_per_step"] = transfers
         print(args.method, idx+1, f"{seconds:.3f} s", flush=True)
+        if args.probe:
+            probe = dict(method=args.method, resident_mib=args.resident_mib,
+                         peak_mib=rows[-1]["peak_allocated_mib"])
+            (args.work / f"{args.method}-{args.resident_mib}.json").write_text(json.dumps(probe))
+            return
         del context, x, model_input, negative, positive
     trajectory = torch.stack(frames)
     if not torch.isfinite(trajectory).all() or len(set(run_hashes)) != 1:
@@ -172,6 +238,11 @@ def run(args, scratch):
                   max_rgb_error=int((pixels.short()-ref_pixels.short()).abs().max()),
                   image_sha256=images, run_rgb8_sha256=run_hashes)
     report.update(setup_seconds=setup_seconds, first_image_including_setup=setup_seconds + rows[0]["seconds"])
+    if args.ram_limit_gib:
+        import psutil
+        memory = psutil.Process().memory_info()
+        report.update(private_limit_gib=args.ram_limit_gib, peak_private_mib=memory.peak_pagefile/MIB,
+                      peak_working_set_mib=memory.peak_wset/MIB, resident_target_mib=args.resident_mib)
     if args.method == "diffusers-disk":
         report["offload_files"] = len(list(scratch.rglob("*.safetensors")))
         if not report["offload_files"]:
@@ -276,7 +347,10 @@ def publish_results(work, output):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--method", choices=(*METHODS, "relay-ram", "relay-ram-nodes", "relay-file-bounded", "diffusers-disk"))
+    p.add_argument("--method", choices=(*METHODS, "relay-ram", "relay-ram-nodes", *MATCH_METHODS, "diffusers-disk"))
+    p.add_argument("--probe", action="store_true", help="Record a short-run VRAM measurement")
+    p.add_argument("--resident-mib", type=int, default=0)
+    p.add_argument("--ram-limit-gib", type=int, help="Windows private commit limit, including model preparation")
     suites = p.add_mutually_exclusive_group()
     suites.add_argument("--supply", action="store_true", help="Compare file vs RAM supply and Diffusers against a fresh resident reference")
     suites.add_argument("--nodes", action="store_true", help="Compare RAM-backed packed and node policies with Diffusers")
@@ -297,6 +371,9 @@ def main():
                           "vae/diffusion_pytorch_model.safetensors"])
         (args.checkpoint / "revision.txt").write_text(REVISION)
     if args.method:
+        if args.ram_limit_gib:
+            from .verify_host_limit import limit_current_process
+            limit_current_process(args.ram_limit_gib * 2**30)
         torch.set_num_threads(4)
         with tempfile.TemporaryDirectory(dir=args.work) as tmp, torch.cuda.stream(torch.cuda.Stream()):
             run(args, Path(tmp))
