@@ -1,0 +1,26 @@
+{
+  "1GB": {
+    "denoise_seconds": 7.478572599997278,
+    "denoise_peak_allocated_mib": 918.32763671875,
+    "rgb8_sha256": "d536ec4b52a7efe9278cea353deaa7af62988fcc0af82331ab32ed670427b7e2",
+    "unequal_values": 0,
+    "decode_seconds": 16.4052723999921,
+    "decode_peak_allocated_mib": 533.4619140625
+  },
+  "2GB": {
+    "denoise_seconds": 6.038043300010031,
+    "denoise_peak_allocated_mib": 2712.32763671875,
+    "rgb8_sha256": "d536ec4b52a7efe9278cea353deaa7af62988fcc0af82331ab32ed670427b7e2",
+    "unequal_values": 0,
+    "decode_seconds": 16.36245240000426,
+    "decode_peak_allocated_mib": 570.0244140625
+  },
+  "4GB": {
+    "denoise_seconds": 2.6508336999977473,
+    "denoise_peak_allocated_mib": 6239.23095703125,
+    "rgb8_sha256": "d536ec4b52a7efe9278cea353deaa7af62988fcc0af82331ab32ed670427b7e2",
+    "unequal_values": 0,
+    "decode_seconds": 15.721551900001941,
+    "decode_peak_allocated_mib": 570.0244140625
+  }
+}

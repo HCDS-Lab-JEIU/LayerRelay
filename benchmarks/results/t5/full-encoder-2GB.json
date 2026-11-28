@@ -1,0 +1,57 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "device_bytes": 8589606912,
+  "model_weight_bytes": 9524621312,
+  "blocks": 24,
+  "prompt": "A small red fox walks through a snowy pine forest at sunrise.",
+  "tokens": 17,
+  "shape": [
+    1,
+    17,
+    4096
+  ],
+  "dtype": "torch.float16",
+  "pool_budget_bytes": 2000000000,
+  "pool_bytes": 1543577600,
+  "slots": 2,
+  "setup_seconds": 0.7528800000000047,
+  "baseline_device_mib": 1460.81640625,
+  "calls": [
+    {
+      "seconds": 2.273060199993779,
+      "peak_allocated_mib": 1734.00146484375,
+      "peak_reserved_mib": 1750.0,
+      "sampled_device_peak_mib": 3494.03515625,
+      "transferred_bytes": 9261420544
+    },
+    {
+      "seconds": 1.9357115999882808,
+      "peak_allocated_mib": 1734.00146484375,
+      "peak_reserved_mib": 1750.0,
+      "sampled_device_peak_mib": 3484.91015625,
+      "transferred_bytes": 9261420544
+    },
+    {
+      "seconds": 1.789732899997034,
+      "peak_allocated_mib": 1734.00146484375,
+      "peak_reserved_mib": 1750.0,
+      "sampled_device_peak_mib": 3485.41015625,
+      "transferred_bytes": 8489631744
+    },
+    {
+      "seconds": 1.7397047999984352,
+      "peak_allocated_mib": 1734.00146484375,
+      "peak_reserved_mib": 1750.0,
+      "sampled_device_peak_mib": 3415.22265625,
+      "transferred_bytes": 8489631744
+    },
+    {
+      "seconds": 1.7602901000063866,
+      "peak_allocated_mib": 1734.00146484375,
+      "peak_reserved_mib": 1750.0,
+      "sampled_device_peak_mib": 3336.59765625,
+      "transferred_bytes": 8489631744
+    }
+  ],
+  "sha256": "a741cca28f55283d8f6bff315b61fde909d0b6aed554f7f03f8a9abc3c2b6518"
+}

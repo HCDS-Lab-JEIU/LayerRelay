@@ -11,20 +11,8 @@ from torch import nn
 from transformers import T5Config
 
 from .benchmark_paths import EMBEDDING
-from .benchmark_t5 import Block, FinalNorm, MIB, WEIGHTS, make_reader
+from .benchmark_t5 import Block, FinalNorm, MIB, WEIGHTS, load_tensor, make_reader
 from layerrelay.streaming import StreamingModel
-
-
-def load_tensor(file, header, base, key):
-    info = header[key]
-    if info["dtype"] != "F16":
-        raise ValueError(f"Expected FP16 weights for {key}")
-    tensor = torch.empty(info["shape"], dtype=torch.float16)
-    start, end = info["data_offsets"]
-    file.seek(base + start)
-    if file.readinto(memoryview(tensor.numpy()).cast("B")) != end - start:
-        raise EOFError(key)
-    return tensor
 
 
 @torch.inference_mode()

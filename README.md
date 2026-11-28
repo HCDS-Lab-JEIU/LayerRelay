@@ -48,6 +48,8 @@ python -m examples.demo --device cuda --pool auto
 python -m examples.demo --device cuda --pool 512MB
 ```
 
+**VRAM이 512 MB 남아 있다면 풀에 512 MB를 전부 배정하면 안 됩니다.** `--pool`은 중간 가중치만 제한합니다. 아래 T5 실험에서 `512MB`를 지정했을 때 실제 풀은 368 MiB였고, 입력 임베딩만 약 251 MiB를 더 사용했습니다. 출력 레이어와 연산 중간값까지 합쳐 PyTorch가 최대 630 MiB를 사용하고 646 MiB를 예약했습니다. 여기에 CUDA 자체와 다른 프로그램도 VRAM을 씁니다. 가장 큰 입력과 배치로 시험해 풀 밖의 사용량과 여유 공간을 먼저 남겨 두세요. `auto`도 입력 크기별 최대 사용량까지 보장하지는 않습니다. MB는 10⁶바이트, MiB는 2²⁰바이트입니다.
+
 | 원하는 설정 | `--pool`에 넣을 값 |
 | --- | --- |
 | 현재 GPU 여유 메모리에 맞춰 자동 결정 | `auto` |
@@ -108,6 +110,33 @@ RTX 2070 SUPER에서 위와 같은 T5 5블록 모델(FP16, 2.04 GiB)에 17토큰
 설정별로 새 프로세스 3개에서 각 7회 호출했고, 실행 순서를 섞었습니다. 첫 결과는 가중치 로딩과 첫 추론 시간의 합입니다. 반복 시간은 각 프로세스의 3~7번째 호출 중앙값을 구한 뒤 세 프로세스의 중앙값을 취했습니다. 파일은 미리 읽지 않았고 OS 파일 캐시는 비우지 않았습니다. VRAM은 가중치 풀·입출력 모듈·활성값을 포함한 **추론 중 PyTorch 피크 할당량과 예약량**이며, CUDA 컨텍스트나 다른 프로그램의 메모리는 제외합니다. 15개 프로세스의 출력 해시는 모두 일치했습니다.
 
 재현 예시: `python -m benchmarks.compare_t5 stream --pool 2GB --runs 5`. 이 명령에서는 중간 가중치 풀에만 지정한 상한을 적용합니다. 앞선 전체 상주 비교에서 사용한 별도 1 GiB 프로세스 한도는 적용하지 않습니다. [15회 측정 원본](benchmarks/results/t5/pool-sweep.json)
+
+### 8 GiB GPU에서 8.87 GiB 인코더로 영상 만들기
+
+**입력 문장** · “A small red fox walks through a snowy pine forest at sunrise.” (해 뜰 무렵 작은 붉은여우가 눈 덮인 소나무 숲을 걷는다.)
+
+[![눈 위를 움직이는 작은 동물과 햇빛이 비치는 숲. 클릭하면 24 fps MP4가 열립니다.](docs/examples/fox/preview.gif)](docs/examples/fox/fox.mp4)
+
+LTX-Video에 들어가는 T5-XXL **전체 24블록 인코더**의 FP16 가중치는 9,524,621,312바이트입니다. 가중치만으로도 RTX 2070 SUPER의 8 GiB를 초과합니다. 위 문장(17토큰, 배치 1)을 매번 실제 인코더로 처리하고, 각 풀에서 얻은 결과를 영상 생성기에 전달했습니다.
+
+| 중간 가중치 풀 상한 | 실제 인코더 풀 | 첫 결과까지 | 반복 인코딩 1건 | PyTorch 피크 할당 / 예약 | GPU 전체 관측 피크 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [1GB](benchmarks/results/t5/full-encoder-1GB.json) | 736 MiB | 55.73초 | 1.87초 | 998 / 1,014 MiB | 2,921 MiB |
+| [2GB](benchmarks/results/t5/full-encoder-2GB.json) | 1,472 MiB | 3.03초 | 1.76초 | 1,734 / 1,750 MiB | 3,494 MiB |
+| [4GB](benchmarks/results/t5/full-encoder-4GB.json) | 3,680 MiB | 3.25초 | 1.67초 | 3,942 / 3,958 MiB | 5,542 MiB |
+
+표는 **텍스트 인코딩 단계**를 측정했습니다. 설정마다 새 프로세스에서 5회 실행했고, 첫 결과는 실행기 준비와 첫 호출의 합, 반복 시간은 3~5번째 호출의 중앙값입니다. 1→2→4GB 순서로 실행했고 OS 파일 캐시는 비우지 않았습니다. 첫 1GB 실행의 55.73초에는 파일 캐시 상태와 실행 순서의 영향이 섞일 수 있어 풀 크기별 첫 실행 속도의 우열은 판단하기 어렵습니다. GPU 전체 피크는 다른 프로그램까지 포함해 NVML로 50 ms 간격으로 관측한 최댓값입니다.
+
+**출력 검증.** 세 설정 모두 같은 토큰을 받아 동일한 FP16 텐서 `[1, 17, 4096]`을 만들었습니다. 각 텐서로 LTX-Video의 디노이저에도 각각 같은 풀 상한을 적용하고 시드 42로 7스텝을 실행했습니다. VAE로 복원한 영상은 384×256, 24 fps, 65프레임이며, MP4 압축 전 세 영상의 8비트 RGB 값이 모두 일치했습니다. 이 비교의 기준은 1GB 풀 실행입니다. [프레임 비교 기록](docs/examples/fox/verification.json) · [대표 프레임 4장](docs/examples/fox/frames.jpg)
+
+체크포인트를 준비한 뒤 저장소 루트에서 다음 명령으로 재현할 수 있습니다.
+
+```sh
+python -m benchmarks.benchmark_t5 --pool 1GB --runs 5 --output .cache/fox-1GB.pt
+python -m benchmarks.benchmark_t5 --pool 2GB --runs 5 --output .cache/fox-2GB.pt
+python -m benchmarks.benchmark_t5 --pool 4GB --runs 5 --output .cache/fox-4GB.pt
+python -m benchmarks.verify_fox
+```
 
 ## 어떤 모델에서 동작하나요?
 
