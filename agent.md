@@ -10,6 +10,7 @@
 | `examples/demo.py`, `tests/test_execution_profile.py` | 전체 상주 출력과의 비교, 프로파일 집계·입력 의존 분기 검증 |
 | `benchmarks/benchmark_paths.py` | 독립 클론과 AITools 작업공간의 선택적 모델 자산 경로 |
 | `benchmarks/benchmark_t5.py`, `benchmarks/compare_t5.py`, `benchmarks/benchmark_ltx.py` | 실제 체크포인트의 메모리·시간·출력 검증 |
+| `benchmarks/verify_vision.py` | CIFAR-10 DDPM의 U-Net 스킵 연결과 DINOv2 인코더의 전체 출력에 대한 상주·스트리밍 비교 |
 
 ## 실행기 변경 시
 

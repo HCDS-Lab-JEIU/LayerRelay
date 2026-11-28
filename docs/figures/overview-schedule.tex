@@ -1,0 +1,37 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{1C3443}
+\definecolor{teal}{HTML}{087F78}
+\definecolor{amber}{HTML}{A55B13}
+\definecolor{rulegray}{HTML}{A1AFB6}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,text=ink,
+  flow/.style={-{Stealth[length=2mm]},draw=ink,line width=.8pt},
+  header/.style={anchor=west,font=\sffamily\bfseries\large},
+  box/.style={draw=rulegray,rounded corners=2pt,line width=.6pt,align=center,minimum height=.92cm}]
+\node[header] at (0,4.85) {(a)\quad Planning the weight pool};
+\node[box,minimum width=3.55cm] at (1.95,3.85) {Packed block sizes\\and weight budget};
+\node[box,minimum width=4.05cm] at (7.25,3.85) {Partition in forward order\\and size the slots};
+\node[box,minimum width=3.95cm,fill=teal!7,draw=teal] at (12.6,3.85) {Select a group to retain\\using expected reuse};
+\draw[flow] (3.78,3.85)--(5.15,3.85);
+\draw[flow] (9.33,3.85)--(10.56,3.85);
+\draw[rulegray] (0,3.05)--(14.7,3.05);
+\node[header] at (0,2.62) {(b)\quad Reusing the pool across denoising steps};
+\node[anchor=west,font=\sffamily\footnotesize] at (.15,2.12) {LTX-Video 2B Distilled\quad$\cdot$\quad 28 blocks in 14 ordered groups\quad$\cdot$\quad two equal GPU slots};
+\node[anchor=west,font=\sffamily\bfseries] at (.15,1.43) {GPU slot};
+\node[anchor=west,font=\sffamily\bfseries] at (3.05,1.43) {First step};
+\node[anchor=west,font=\sffamily\bfseries] at (9.5,1.43) {Next step};
+\draw[rulegray] (.15,1.13)--(14.55,1.13);
+\node[anchor=west,text=teal] at (.15,.70) {A \ / \ retained};
+\node[anchor=west,text=amber] at (.15,-.15) {B \ / \ streamed};
+\draw[draw=teal,fill=teal!10,rounded corners=2pt] (3.05,.37) rectangle (14.50,1.01);
+\node[anchor=west] at (3.19,.69) {Load $G_1$ (blocks 0--1)};
+\node[anchor=west] at (9.50,.69) {Reuse $G_1$ in place};
+\draw[flow,draw=teal] (7.15,.69)--(9.20,.69);
+\foreach \x in {3.05,9.50}{
+  \draw[draw=amber,fill=amber!9,rounded corners=2pt] (\x,-.48) rectangle ++(5,.64);
+  \node[anchor=west] at (\x+.13,-.16) {Load $G_2 \rightarrow G_3 \rightarrow \cdots \rightarrow G_{14}$};
+}
+\node[anchor=west,font=\sffamily\footnotesize] at (.15,-1.02) {On a miss: disk $\rightarrow$ pinned host buffer $\rightarrow$ GPU slot. On a hit: compute directly from the slot.};
+\end{tikzpicture}
+\end{document}
