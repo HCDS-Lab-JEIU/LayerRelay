@@ -35,6 +35,8 @@ def main():
     parser.add_argument("--max-batch", type=int, default=1,
                         help="Sweep every batch size up to this value, stopping on CUDA OOM")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--pool", help="Streaming weight-pool budget (e.g. 512MB, 2GB, auto). "
+                        "Overrides the default 768 MiB pool and 1 GiB process cap.")
     parser.add_argument("--reload-weights", action="store_true",
                         help="Disable cross-call weight reuse for a streaming baseline")
     parser.add_argument("--prime-file-cache", action="store_true",
@@ -42,7 +44,9 @@ def main():
     args = parser.parse_args()
     if min(args.runs, args.max_batch) < 1:
         parser.error("--runs and --max-batch must be positive")
-    if args.mode == "stream":
+    if args.mode == "resident" and args.pool is not None:
+        parser.error("--pool applies only to stream mode")
+    if args.mode == "stream" and args.pool is None:
         torch.cuda.set_per_process_memory_fraction(1024 * MIB / torch.cuda.get_device_properties(0).total_memory)
     sample = torch.load(EMBEDDING, weights_only=True)
     ids = sample["input_ids"]
@@ -86,7 +90,7 @@ def main():
                 module.load_state_dict(state, assign=True)
     if args.mode == "stream":
         runner = StreamingModel(embedding, norm, blocks, [WEIGHTS] * len(blocks),
-                                768 * MIB, read_layer=make_reader(blocks),
+                                args.pool or 768 * MIB, read_layer=make_reader(blocks),
                                 retain_weights=not args.reload_weights)
     else:
         model = nn.Sequential(embedding, *blocks, norm).cuda().eval()
@@ -100,6 +104,12 @@ def main():
         torch.cuda.empty_cache()
         try:
             report = measure(runner, ids.repeat(batch, 1), args.runs, args.mode, weight_bytes)
+            if args.mode == "stream":
+                report.update(pool_setting=args.pool or "768MiB", pool_budget_bytes=runner.pool_budget_bytes,
+                              pool_bytes=runner.pool.numel(), slots=runner.plan.slots,
+                              process_cap_mib=1024 if args.pool is None else None)
+                if args.pool is None:
+                    assert report["peak_reserved_mib"] <= 1024
             if batch == 1:
                 report.update(load_ms=load_ms, first_result_ms=load_ms + report["first_call_ms"],
                               primed_file_cache=args.prime_file_cache)
@@ -139,7 +149,6 @@ def measure(runner, ids, runs, mode, weight_bytes):
                   peak_reserved_mib=torch.cuda.max_memory_reserved()/MIB,
                   output_sha256=hashlib.sha256(final.numpy().tobytes()).hexdigest())
     if mode == "stream":
-        assert report["peak_reserved_mib"] <= 1024
         report.update(retain_weights=runner.retain_weights, transfer_bytes_by_call=transfers)
     return report
 
