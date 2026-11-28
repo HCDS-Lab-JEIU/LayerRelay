@@ -3,6 +3,7 @@ import json
 import os
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from collections import deque
 from pathlib import Path
 from threading import Lock
 
@@ -12,7 +13,7 @@ from torch.func import functional_call
 
 from .budget import parse_budget
 from .execution_profile import block_call_counts
-from .scheduler import assign_slots, preferred_group, schedule
+from .scheduler import assign_slots, preferred_group, schedule, schedule_nodes
 
 
 def layout(module):
@@ -59,7 +60,7 @@ class StreamingModel:
 
     def __init__(self, input_layer, output_layer, layers, paths, budget, device="cuda",
                  *, read_layer=None, retain_weights=True, reuse_counts=None,
-                 execution_model=None, concrete_args=None):
+                 execution_model=None, concrete_args=None, pool_policy="packed", reader_workers=None):
         self.device = torch.device(device)
         self.cuda = self.device.type == "cuda"
         if self.device.type not in ("cpu", "cuda"):
@@ -98,7 +99,19 @@ class StreamingModel:
             self.pool_budget_bytes = free // 2
         else:
             self.pool_budget_bytes = budget
-        self.plan = schedule(sizes, self.pool_budget_bytes)
+        if pool_policy not in ("packed", "nodes"):
+            raise ValueError("pool_policy must be 'packed' or 'nodes'")
+        self.node_slots = None
+        if pool_policy == "nodes":
+            self.plan, retained = schedule_nodes(sizes, self.pool_budget_bytes, reuse_counts, retain_weights)
+            self.node_slots = {group: slot for slot, group in enumerate(retained)}
+        else:
+            self.plan = schedule(sizes, self.pool_budget_bytes)
+        if reader_workers is None:
+            reader_workers = 2 if pool_policy == "nodes" else 1
+        if not isinstance(reader_workers, int) or reader_workers < 1:
+            raise ValueError("reader_workers must be a positive integer")
+        self.reader_workers = min(reader_workers, self.plan.slots)
         self.preferred = preferred_group(self.plan.groups, sizes, reuse_counts)
         self.reuse_declared = (any(n > 1 for n in self.expected_calls)
                                if self.expected_calls is not None else reuse_counts is not None)
@@ -110,7 +123,8 @@ class StreamingModel:
             self.output = output_layer.to(self.device).eval()
         self.pool = torch.empty((self.plan.slots, self.plan.slot_bytes),
                                 device=self.device, dtype=torch.uint8)
-        self.host = torch.empty_like(self.pool, device="cpu", pin_memory=self.cuda)
+        staging_slots = self.plan.slots if self.node_slots is None else min(self.plan.slots, self.reader_workers + 1)
+        self.host = torch.empty((staging_slots, self.plan.slot_bytes), dtype=torch.uint8, pin_memory=self.cuda, device="cpu")
         self.lock = Lock()
         if self.cuda:
             self.copy_stream = torch.cuda.Stream(device=self.device)
@@ -141,14 +155,23 @@ class StreamingModel:
 
     @torch.inference_mode()
     def __call__(self, inputs, **block_kwargs):
-        with self.lock, ThreadPoolExecutor(max_workers=1) as reader:
+        with self.lock, ThreadPoolExecutor(max_workers=self.reader_workers) as reader:
             groups, slots = self.plan.groups, self.plan.slots
             retain = self.retain_weights and (self.reuse_declared or
                                                any(g is not None for g in self.contents))
-            steps, contents = assign_slots(groups, self.contents, self.preferred, retain)
+            if self.node_slots is None:
+                steps, contents = assign_slots(groups, self.contents, self.preferred, retain)
+            else:
+                available = deque(range(len(self.node_slots), slots))
+                contents = list(self.contents)
+                steps = []
+                for i in range(len(groups)):
+                    slot = self.node_slots.get(i)
+                    steps.append((slot, slot is None or contents[slot] != i))
+            staging_slots = len(self.host)
             misses = [i for i, (_, load) in enumerate(steps) if load]
             pending = [reader.submit(self._read, groups[i], s, False)
-                       for s, i in enumerate(misses[:slots])]
+                       for s, i in enumerate(misses[:staging_slots])]
             miss = 0
             self.last_transfer_bytes = 0
             # Commit tags only after success. A partial pass may overwrite any slot.
@@ -158,8 +181,12 @@ class StreamingModel:
                 hidden = self.input(inputs.to(self.device))
                 for index, group in enumerate(groups):
                     slot, load = steps[index]
+                    streaming_node = slot is None
+                    if streaming_node:
+                        slot = available.popleft()
+                    contents[slot] = index
                     if load:
-                        staging = miss % slots
+                        staging = miss % staging_slots
                         used = pending[staging].result()
                         if self.cuda:
                             with torch.cuda.stream(self.copy_stream):
@@ -170,8 +197,8 @@ class StreamingModel:
                         else:
                             self.pool[slot, :used].copy_(self.host[staging, :used])
                         self.last_transfer_bytes += used
-                        if miss + slots < len(misses):
-                            next_group = groups[misses[miss + slots]]
+                        if miss + staging_slots < len(misses):
+                            next_group = groups[misses[miss + staging_slots]]
                             pending[staging] = reader.submit(self._read, next_group, staging, True)
                         miss += 1
                     offset = 0
@@ -187,6 +214,9 @@ class StreamingModel:
                         offset += size
                     if self.cuda:
                         self.done[slot].record(compute)
+                    if streaming_node:
+                        # The ID can circulate now. The copy stream waits on done before overwrite.
+                        available.append(slot)
                 result = self.output(hidden)
             finally:
                 if self.cuda:

@@ -10,6 +10,25 @@ class Plan:
     groups: tuple[tuple[int, int], ...]  # half-open layer ranges
 
 
+def schedule_nodes(sizes, budget, reuse_counts, retain):
+    """Use one block per equal-size node; reserve a streaming lane when needed."""
+    if not sizes or min(sizes) <= 0 or max(sizes) > budget:
+        raise ValueError("The pool must fit at least the largest packed block")
+    groups = tuple((i, i + 1) for i in range(len(sizes)))
+    counts = tuple(reuse_counts) if reuse_counts is not None else (1,) * len(groups)
+    if len(counts) != len(groups) or any(not isfinite(n) or n < 0 for n in counts):
+        raise ValueError("Expected a nonnegative finite reuse count per layer")
+    slots = min(len(groups), budget // max(sizes))
+    ranked = sorted((i for i, n in enumerate(counts) if n > 0 and retain),
+                    key=lambda i: sizes[i] * counts[i], reverse=True)
+    retain_limit = slots
+    if slots < len(groups) or len(ranked) < slots:
+        stream_minimum = 2 if slots >= 3 else 1
+        retain_limit -= stream_minimum
+    retained = tuple(ranked[:retain_limit])
+    return Plan(max(sizes), slots, groups), retained
+
+
 def preferred_group(groups, sizes, reuse_counts=None):
     """Rank packed groups by the expected bytes saved on future uses."""
     counts = tuple(reuse_counts) if reuse_counts is not None else (1,) * len(sizes)

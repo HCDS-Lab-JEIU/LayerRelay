@@ -17,6 +17,7 @@ from .verify_vision import FinalImage, Stem, stream_blocks
 
 PROMPT = "A photograph of a red fox standing in fresh snow in a pine forest, soft morning light, detailed wildlife photography"
 METHODS = ("resident", "diffusers-prefetch", "relay-retain")
+SUPPLY_METHODS = ("diffusers-prefetch", "relay-retain", "relay-ram")
 MIB = 2**20
 REVISION = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
 
@@ -41,12 +42,24 @@ class ConditionalStage(nn.Module):
 
 
 def backend(unet, method, scratch):
-    if method == "relay-retain":
+    if method in ("relay-retain", "relay-ram"):
         blocks = [ConditionalStage(b, "down") for b in unet.down_blocks]
         blocks.append(ConditionalStage(unet.mid_block, "mid"))
         blocks.extend(ConditionalStage(b, "up") for b in unet.up_blocks)
         head = FinalImage(unet.conv_norm_out, unet.conv_act, unet.conv_out)
         runner = stream_blocks(Stem(unet.conv_in), head, blocks, scratch, 2048)
+        runner.preload_seconds = 0.0
+        if method == "relay-ram":
+            start = perf_counter()
+            weights = [bytearray(size) for _, size in runner.layouts]
+            for i, payload in enumerate(weights):
+                runner.read_layer(i, memoryview(payload))
+            runner.preload_seconds = perf_counter() - start
+
+            def read_from_ram(i, target):
+                target[:] = weights[i]
+
+            runner.read_layer = read_from_ram
         unet.time_embedding.cuda()
         def predict(x, t, context):
             temb = unet.time_embedding(unet.time_proj(t.expand(x.shape[0])))
@@ -99,9 +112,12 @@ def run(args, scratch):
         x = torch.randn((1,4,48,48), generator=torch.Generator(device="cuda").manual_seed(42), device="cuda")
         x *= scheduler.init_noise_sigma
         frames = [x.cpu()]
+        transfers = []
         for t in scheduler.timesteps:
             model_input = scheduler.scale_model_input(torch.cat([x,x]), t)
             negative, positive = predict(model_input,t,context).chunk(2)
+            if runner:
+                transfers.append(runner.last_transfer_bytes)
             x = scheduler.step(negative+7.5*(positive-negative), t, x, eta=0).prev_sample
             frames.append(x.cpu())
         pixels = decode(vae,x)
@@ -113,7 +129,9 @@ def run(args, scratch):
                          cumulative_gib=(before["allocated_bytes.all.current"]+after["allocated_bytes.all.allocated"]
                                          -before["allocated_bytes.all.allocated"])/2**30))
         run_hashes.append(digest(pixels))
-        print(args.method,idx+1,rows[-1],flush=True)
+        if runner:
+            rows[-1]["h2d_weight_bytes_per_step"] = transfers
+        print(args.method, idx+1, f"{seconds:.3f} s", flush=True)
         del context, x, model_input, negative, positive
     trajectory = torch.stack(frames)
     if not torch.isfinite(trajectory).all() or len(set(run_hashes)) != 1:
@@ -138,8 +156,39 @@ def run(args, scratch):
                   max_rgb_error=int((pixels.short()-ref_pixels.short()).abs().max()),
                   image_sha256=images, run_rgb8_sha256=run_hashes)
     if runner:
-        report.update(pool_limit_mib=2048,actual_pool_mib=runner.pool.numel()/MIB)
+        report.update(pool_limit_mib=2048,actual_pool_mib=runner.pool.numel()/MIB,
+                      slots=runner.plan.slots, groups=runner.plan.groups, preferred=runner.preferred,
+                      preload_seconds=runner.preload_seconds,
+                      preloaded_bytes=sum(size for _, size in runner.layouts) if args.method == "relay-ram" else 0)
     (args.work/f"{args.method}.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+
+
+def publish_supply(work, output):
+    import matplotlib.pyplot as plt
+
+    reports = {m: json.loads((work / f"{m}.json").read_text()) for m in SUPPLY_METHODS}
+    disk, ram = reports["relay-retain"], reports["relay-ram"]
+    for field in ("actual_pool_mib", "slots", "groups", "preferred"):
+        if disk[field] != ram[field]:
+            raise ValueError(f"Different pool plans: {field}")
+    for a, b in zip(disk["runs"], ram["runs"], strict=True):
+        if a["h2d_weight_bytes_per_step"] != b["h2d_weight_bytes_per_step"]:
+            raise ValueError("Different weight transfer schedules")
+    if any(r["max_abs_latent_error"] or r["unequal_final_rgb_values"] for r in reports.values()):
+        raise ValueError("Outputs differ from the resident reference")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "supply.json").write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8")
+    labels = ["Diffusers prefetch", "LayerRelay / file", "LayerRelay / RAM"]
+    fig, ax = plt.subplots(figsize=(7, 2.4), layout="constrained")
+    times = [r["warm_seconds"] for r in reports.values()]
+    bars = ax.barh(labels, times, color=["#da884c", "#71828a", "#19756d"])
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(times) * 1.18)
+    ax.bar_label(bars, fmt="%.2f", padding=4)
+    ax.set_xlabel("Warm generation (seconds per image)")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(output / "supply.png", dpi=140)
+    plt.close(fig)
 
 
 def publish_results(work, output):
@@ -182,7 +231,8 @@ def publish_results(work, output):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--method", choices=METHODS)
+    p.add_argument("--method", choices=(*METHODS, "relay-ram"))
+    p.add_argument("--supply", action="store_true", help="Compare file vs RAM supply and Diffusers against a fresh resident reference")
     p.add_argument("--runs", type=int, default=3)
     p.add_argument("--checkpoint",type=Path, default=Path("models/sd15"))
     p.add_argument("--work",type=Path,default=Path(".cache/sd15-comparison"))
@@ -203,9 +253,11 @@ def main():
         with tempfile.TemporaryDirectory(dir=args.work) as tmp, torch.cuda.stream(torch.cuda.Stream()):
             run(args, Path(tmp))
     else:
-        for m in METHODS:
+        methods = ("resident", *SUPPLY_METHODS) if args.supply else METHODS
+        for m in methods:
             subprocess.run([sys.executable,"-m","benchmarks.compare_sd15",*sys.argv[1:],"--method",m],check=True)
-        publish_results(args.work, Path("benchmarks/results/sd15"))
+        publish = publish_supply if args.supply else publish_results
+        publish(args.work, Path("benchmarks/results/sd15"))
 
 
 if __name__=="__main__":

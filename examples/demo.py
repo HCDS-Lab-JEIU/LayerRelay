@@ -28,6 +28,8 @@ def main():
     pool.add_argument("--pool", type=parse_budget, help="Weight pool limit, e.g. auto, 512MB or 1GiB")
     pool.add_argument("--pool-mib", type=float, default=6, help="Weight pool limit in MiB (default: 6)")
     parser.add_argument("--verify", action="store_true", help="Also allocate a resident reference model")
+    parser.add_argument("--pool-policy", choices=("packed", "nodes"), default="packed")
+    parser.add_argument("--reader-workers", type=int, help="Maximum number of concurrent host readers")
     args = parser.parse_args()
     if min(args.width, args.layers, args.pool_mib) <= 0:
         parser.error("width, layers and pool-mib must be positive")
@@ -54,12 +56,15 @@ def main():
                 templates.append(ResidualBlock(args.width, inner))
             paths.append(path)
         runner = StreamingModel(input_layer, output_layer, templates, paths,
-                                budget, device)
+                                budget, device, pool_policy=args.pool_policy, reader_workers=args.reader_workers)
         plan = runner.plan
         print(f"{runner.pool_budget_bytes:,} byte pool limit; "
               f"{sum(size for _, size in runner.layouts):,} intermediate weight bytes; "
               f"{plan.slots} x {plan.slot_bytes:,} pool bytes; {len(plan.groups)} weight groups")
         pointer = runner.pool.data_ptr()
+        if runner.node_slots is not None:
+            print(f"Retained block indices: {sorted(runner.node_slots)}; "
+                  f"streaming nodes: {plan.slots - len(runner.node_slots)}")
         for batch in (1, 4):
             x = torch.randn(batch, args.width, device=device)
             result = runner(x)
